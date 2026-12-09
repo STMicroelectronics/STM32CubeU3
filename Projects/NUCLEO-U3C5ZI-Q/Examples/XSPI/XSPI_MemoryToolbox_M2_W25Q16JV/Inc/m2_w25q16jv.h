@@ -105,7 +105,7 @@ extern "C" {
 /* Page Size */
 #define M2_W25Q16JV_PAGE_SIZE                          256U
 /* Macro for retrieving xSPI peripheral frequency */
-#define M2_W25Q16JV_PERIPH_CLOCK_VALUE                 HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_OCTOSPI1);
+#define M2_W25Q16JV_PERIPH_CLOCK_VALUE                 HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_OCTOSPI);
 
 /* Defines used to configure memory registers */
 

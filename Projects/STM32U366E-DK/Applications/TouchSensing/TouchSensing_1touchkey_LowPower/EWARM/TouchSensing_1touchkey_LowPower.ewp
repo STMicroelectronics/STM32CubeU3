@@ -216,6 +216,7 @@
           <name>CCDefines</name>
           <state>USE_HAL_DRIVER</state>
           <state>STM32U366xx</state>
+          <state>HAL_LCD_MODULE_ENABLED</state>
         </option>
         <option>
           <name>CCPreprocFile</name>
@@ -1237,4 +1238,3 @@
     </group>
   </group>
 </project>
-

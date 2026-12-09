@@ -380,19 +380,27 @@ __no_init volatile uint32_t TamperEventCleared;
 #else
 volatile uint32_t TamperEventCleared  __attribute__((section(".bss.NoInit")));
 #endif /* __ICCARM__ */
+#else
+#ifndef __ICCARM__
+/* Remove KEIL warning */
+volatile uint32_t TamperEventCleared  __attribute__((section(".bss.NoInit"), used));
+#endif /* __ICCARM__ */
 #endif /* OEMIROT_DEV_MODE */
+
 extern RTC_HandleTypeDef RTCHandle;
 /*----------------------------------------------------------------------------
   Reset Handler called on controller reset
  *----------------------------------------------------------------------------*/
 void Reset_Handler(void)
 {
+  SCB->VTOR = (uint32_t)&__VECTOR_TABLE[0];
+
   /* Configure DWT to enable cycles counter */
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk | CoreDebug_DEMCR_MON_EN_Msk;
   DWT->CYCCNT = 0;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
-   /** Register access to avoid stack usage */
+  /** Register access to avoid stack usage */
   /* Enable RAMCFG Clock */
   SET_BIT(RCC->AHB1ENR1, RCC_AHB1ENR1_RAMCFGEN);
   (void)READ_BIT(RCC->AHB1ENR1, RCC_AHB1ENR1_RAMCFGEN); /* Dummy read to ensure clocking */

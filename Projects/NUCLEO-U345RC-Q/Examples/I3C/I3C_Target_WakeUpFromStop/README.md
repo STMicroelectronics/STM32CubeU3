@@ -4,8 +4,8 @@ How to handle I3C as Target data buffer transmission/reception between two board
 using interrupt.
 
       - Board: NUCLEO-U345RC-Q (embeds a STM32U3xx device)
-      - SCL Pin: PA7 (Arduino D14 CN5 pin 4, Morpho CN10 pin15)
-      - SDA Pin: PA6 (Arduino D15 CN5 pin 5, Morpho CN10 pin13)
+      - SCL Pin: PA7 (Arduino D11 CN5 pin 4, Morpho CN10 pin15)
+      - SDA Pin: PA6 (Arduino D12 CN5 pin 5, Morpho CN10 pin13)
       Connect GND between each board
       Use short wire as possible between the boards or twist an independent ground wire on each I3C lines
       mean one GND twist around SCL and one GND twist around SDA to help communication at 12.5Mhz.
@@ -80,6 +80,10 @@ NUCLEO-U345RC-Q's LEDs can be used to monitor the transfer status:
   2. The application need to ensure that the SysTick time base is always set to 1 millisecond
       to have correct HAL operation.
 
+#### <b>Current Consumption(SMPS Enabled(@3.3V))</b>
+- Current Consumption during (Stop 3) - 0.780 uA
+- Current Consumption during RUN Mode - 1767 uA
+
 ### <b>Keywords</b>
 
 Connectivity, Communication, I3C, Interrupt, Controller, Target, Dynamic Address Assignment, Private,
@@ -107,8 +111,8 @@ Transmission, Reception, Wakeup
 
     - Use short wire as possible between the boards or twist an independent ground wire on each I3C lines
       mean one GND twist around SCL and one GND twist around SDA to help communication at 12.5Mhz.
-    - Connect I3C_SCL line of Controller board (PA7 Arduino D14 CN5 pin 4, Morpho CN10 pin15) to I3C_SCL line of Target Board (PA7 Arduino D14 CN5 pin 4, Morpho CN10 pin15).
-    - Connect I3C_SDA line of Controller board (PA6 Arduino D15 CN5 pin 5, Morpho CN10 pin13) to I3C_SDA line of Target Board (PA6 Arduino D15 CN5 pin 5, Morpho CN10 pin13).
+    - Connect I3C_SCL line of Controller board (PA7 Arduino D11 CN5 pin 4, Morpho CN10 pin15) to I3C_SCL line of Target Board (PA7 Arduino D14 CN5 pin 4, Morpho CN10 pin15).
+    - Connect I3C_SDA line of Controller board (PA6 Arduino D12 CN5 pin 5, Morpho CN10 pin13) to I3C_SDA line of Target Board (PA6 Arduino D15 CN5 pin 5, Morpho CN10 pin13).
     - Connect GND of Controller board to GND of Target Board.
 
 ### <b>How to use it ?</b>

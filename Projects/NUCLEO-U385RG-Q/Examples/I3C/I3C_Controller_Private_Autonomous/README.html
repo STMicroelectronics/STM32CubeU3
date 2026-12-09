@@ -80,7 +80,7 @@ autonomous mode, the TX transfer will be start only when a trigger is
 detected on I3C side. On this example the trigger is an RTC alarm
 event.</p>
 <p>To prevent wakeup, the I3C controller disables all interrupts I3C and
-DMA. Then Controller goes to Low Power Mode (Stop 0 Mode).</p>
+DMA. Then Controller goes to Low Power Mode (Stop 1 Mode).</p>
 <p>During the low power mode, the TX transfer triggered by the RTC_Alarm
 can be performed without waking up the system.</p>
 <p>At the end of the transfer (When the LD2 at the target board is ON),
@@ -106,6 +106,7 @@ always set to 1 millisecond to have correct HAL operation.</p></li>
 Enabled(<span class="citation" data-cites="3.3V">@3.3V</span>))</b></h4>
 <ul>
 <li>Current Consumption during Stop 0 Mode - 281 uA</li>
+<li>Current Consumption during Stop 1 Mode - 108 uA</li>
 <li>Current Consumption during RUN Mode - 1780 uA</li>
 </ul>
 <h3 id="keywords"><b>Keywords</b></h3>

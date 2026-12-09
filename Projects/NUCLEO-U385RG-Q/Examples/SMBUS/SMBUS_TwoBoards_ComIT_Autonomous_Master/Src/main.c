@@ -186,8 +186,8 @@ void SystemClock_Config(void)
     Error_Handler();
   }
 
-    /** Enable Epod Booster
-    */
+  /** Enable Epod Booster
+  */
   if (HAL_RCCEx_EpodBoosterClkConfig(RCC_EPODBOOSTER_SOURCE_MSIS, RCC_EPODBOOSTER_DIV1) != HAL_OK)
   {
     Error_Handler();
@@ -197,19 +197,19 @@ void SystemClock_Config(void)
     Error_Handler();
   }
 
-    /** Configure the main internal regulator output voltage
-    */
+  /** Configure the main internal regulator output voltage
+  */
   if (HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1) != HAL_OK)
   {
     Error_Handler();
   }
 
-    /** Set Flash latency before increasing MSIS
-    */
+  /** Set Flash latency before increasing MSIS
+  */
   __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_2);
 
-    /** Initializes the CPU, AHB and APB buses clocks
-    */
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSIS;
   RCC_OscInitStruct.MSISState = RCC_MSI_ON;
   RCC_OscInitStruct.MSISSource = RCC_MSI_RC0;
@@ -219,8 +219,8 @@ void SystemClock_Config(void)
     Error_Handler();
   }
 
-    /** Initializes the CPU, AHB and APB buses clocks
-    */
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
                               |RCC_CLOCKTYPE_PCLK3;
@@ -321,8 +321,8 @@ static void MX_I2C2_SMBUS_Init(void)
     Error_Handler();
   }
 
-    /** Configure Autonomous Mode
-    */
+  /** Configure Autonomous Mode
+  */
   sConfigI2C2.TriggerState = SMBUS_AUTO_MODE_ENABLE;
   sConfigI2C2.TriggerSelection = SMBUS_GRP1_GPDMA_CH0_TCF_TRG;
   sConfigI2C2.TriggerPolarity = SMBUS_TRIG_POLARITY_RISING;
@@ -352,8 +352,8 @@ static void MX_ICACHE_Init(void)
 
   /* USER CODE END ICACHE_Init 1 */
 
-    /** Enable instruction cache in 1-way (direct mapped cache)
-    */
+  /** Enable instruction cache in 1-way (direct mapped cache)
+  */
   if (HAL_ICACHE_ConfigAssociativityMode(ICACHE_1WAY) != HAL_OK)
   {
     Error_Handler();
@@ -376,8 +376,8 @@ static void MX_ICACHE_Init(void)
 static void MX_GPIO_Init(void)
 {
   GPIO_InitTypeDef GPIO_InitStruct = {0};
-/* USER CODE BEGIN MX_GPIO_Init_1 */
-/* USER CODE END MX_GPIO_Init_1 */
+  /* USER CODE BEGIN MX_GPIO_Init_1 */
+  /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -391,11 +391,11 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(USER_BUTTON_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI13_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(EXTI13_IRQn);
+  HAL_NVIC_SetPriority(USER_BUTTON_EXTI_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(USER_BUTTON_EXTI_IRQn);
 
-/* USER CODE BEGIN MX_GPIO_Init_2 */
-/* USER CODE END MX_GPIO_Init_2 */
+  /* USER CODE BEGIN MX_GPIO_Init_2 */
+  /* USER CODE END MX_GPIO_Init_2 */
 }
 
 /* USER CODE BEGIN 4 */
@@ -439,6 +439,7 @@ void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)
@@ -455,8 +456,7 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.

@@ -50,6 +50,7 @@
 //#define HAL_LTDC_MODULE_ENABLED
 //#define HAL_OCTOSPI_MODULE_ENABLED
 //#define HAL_OPAMP_MODULE_ENABLED
+#define HAL_ICACHE_MODULE_ENABLED
 #define HAL_PWR_MODULE_ENABLED
 #define HAL_RCC_MODULE_ENABLED
 //#define HAL_RNG_MODULE_ENABLED
@@ -210,6 +211,10 @@
 #ifdef HAL_I2S_MODULE_ENABLED
   #include "stm32u3xx_hal_i2s.h"
 #endif /* HAL_I2S_MODULE_ENABLED */
+
+#ifdef HAL_ICACHE_MODULE_ENABLED
+  #include "stm32u3xx_hal_icache.h"
+#endif /* HAL_ICACHE_MODULE_ENABLED */
 
 #ifdef HAL_IWDG_MODULE_ENABLED
   #include "stm32u3xx_hal_iwdg.h"

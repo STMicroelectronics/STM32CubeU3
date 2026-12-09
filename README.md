@@ -1,6 +1,6 @@
-# STM32CubeU3 MCU Firmware Package
+# STM32CubeU3 MCU Firmware
 
-![tag](https://img.shields.io/badge/tag-v1.4.0-brightgreen.svg)
+![tag](https://img.shields.io/badge/tag-v1.5.0-brightgreen.svg)
 [![release note](https://img.shields.io/badge/release_note-view_html-gold.svg)](https://htmlpreview.github.io/?https://github.com/STMicroelectronics/STM32CubeU3/blob/main/Release_Notes.html)
 [![offer](https://img.shields.io/badge/stm32cube_mcu_offer-browse-orange.svg)](https://github.com/STMicroelectronics/STM32Cube_MCU_Overall_Offer)
 
@@ -36,11 +36,6 @@ git pull; git submodule update --init --recursive
 > [!NOTE]
 > The latest version of this firmware available on GitHub may be **ahead** of the one available on [st.com](https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html) or via [STM32CubeMX](https://www.st.com/en/development-tools/stm32cubemx.html). This is due to the **rolling release**. Please refer to [this](https://github.com/STMicroelectronics/STM32Cube_MCU_Overall_Offer/discussions/21) post for more details.
 
-## Boards available
-
-  * STM32U3
-    * [NUCLEO-U385RG-Q](https://www.st.com/en/evaluation-tools/nucleo-u385rg-q.html)
-
 ## Feedback and contributions
 
-Please refer to the [CONTRIBUTING.md](CONTRIBUTING.md) guide.
+We value and appreciate feedback and contributions from the community. Please refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file for details on how to participate effectively.

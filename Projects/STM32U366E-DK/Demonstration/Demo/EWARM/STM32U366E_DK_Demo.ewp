@@ -344,7 +344,7 @@
                     <state>$PROJ_DIR$/../../../../../Drivers/CMSIS/Device/ST/STM32U3xx/Include</state>
                     <state>$PROJ_DIR$/../../../../../Drivers/CMSIS/Include</state>
                     <state>$PROJ_DIR$/../../../../../Drivers/BSP/STM32U366E-DK</state>
-                    <state>$PROJ_DIR$/../../../../../Drivers/BSP/STM32U366E-DK/sht40</state>
+                    <state>$PROJ_DIR$/../../../../../Drivers/BSP/Components/sht40</state>
                     <state>$PROJ_DIR$/../../../../../Drivers/BSP/Components/Common</state>
                     <state>$PROJ_DIR$/../../../../../Middlewares/ST/STM32_TouchSensing_Library/inc</state>
                     <state>$PROJ_DIR$\..\..\main_app</state>
@@ -1124,10 +1124,10 @@
             <group>
                 <name>sht40</name>
                 <file>
-                    <name>$PROJ_DIR$\..\..\..\..\..\Drivers\BSP\STM32U366E-DK\sht40\sht40.c</name>
+                    <name>$PROJ_DIR$\..\..\..\..\..\Drivers\BSP\Components\sht40\sht40.c</name>
                 </file>
                 <file>
-                    <name>$PROJ_DIR$\..\..\..\..\..\Drivers\BSP\STM32U366E-DK\sht40\sht40_reg.c</name>
+                    <name>$PROJ_DIR$\..\..\..\..\..\Drivers\BSP\Components\sht40\sht40_reg.c</name>
                 </file>
             </group>
             <group>

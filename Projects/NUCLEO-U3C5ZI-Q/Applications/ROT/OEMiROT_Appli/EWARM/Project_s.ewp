@@ -1096,7 +1096,7 @@
                 <name>$PROJ_DIR$\..\Src\s_data.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\..\Src\startup_stm32u3xx.c</name>
+                <name>$PROJ_DIR$\startup_stm32u3c5xx.s</name>
             </file>
             <file>
                 <name>$PROJ_DIR$\..\Src\stm32u3xx_hal_msp.c</name>

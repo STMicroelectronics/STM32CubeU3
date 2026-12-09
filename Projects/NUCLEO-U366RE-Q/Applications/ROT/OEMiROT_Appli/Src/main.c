@@ -59,6 +59,7 @@ static uint32_t SecureInitIODone = 0;
 /* Private function prototypes -----------------------------------------------*/
 static void MX_GPIO_Init(void);
 static void MX_GTZC_Init(void);
+static void SystemClock_Config(void);
 void FW_APP_PrintMainMenu(void);
 void FW_APP_Run(void);
 
@@ -172,6 +173,12 @@ int main(void)
      In this example, MPU is disabled */
   HAL_MPU_Disable();
 
+  /* DeInitialize RCC to allow PLL reconfiguration when configuring system clock */
+  HAL_RCC_DeInit();
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
   /* GTZC initialisation */
   MX_GTZC_Init();
 
@@ -223,6 +230,86 @@ int main(void)
 
   while (1)
   {
+  }
+}
+
+/**
+  * @brief  System Clock Configuration
+  *         The system Clock is configured as follows :
+  *            System Clock source            = PLL (MSI)
+  *            SYSCLK(Hz)                     = 160000000
+  *            HCLK(Hz)                       = 160000000
+  *            AHB Prescaler                  = 1
+  *            APB1 Prescaler                 = 1
+  *            APB2 Prescaler                 = 1
+  *            APB3 Prescaler                 = 1
+  *            MSI Frequency(Hz)              = 4000000
+  *            PLL_MBOOST                     = 1
+  *            PLL_M                          = 1
+  *            PLL_N                          = 80
+  *            PLL_Q                          = 2
+  *            PLL_R                          = 2
+  *            PLL_P                          = 2
+  *            Flash Latency(WS)              = 4
+  * @param  None
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the System Power Supply
+  */
+  if (HAL_PWREx_ConfigSupply(PWR_SMPS_SUPPLY) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  __HAL_RCC_PWR_CLK_ENABLE();
+
+  /* Enable Epod Booster */
+  HAL_RCCEx_EpodBoosterClkConfig(RCC_EPODBOOSTER_SOURCE_MSIS, RCC_EPODBOOSTER_DIV1);
+  HAL_PWREx_EnableEpodBooster();
+
+  /** Configure the main internal regulator output voltage
+  */
+  if (HAL_PWREx_ControlVoltageScaling(PWR_REGULATOR_VOLTAGE_SCALE1) != HAL_OK)
+  {
+    /* Initialization error */
+    Error_Handler();
+  }
+
+  /* Set Flash latency before increasing MSIS */
+  __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_2);
+
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSIS;
+  RCC_OscInitStruct.MSISState = RCC_MSI_ON;
+  RCC_OscInitStruct.MSISSource = RCC_MSI_RC0;
+  RCC_OscInitStruct.MSISDiv = RCC_MSI_DIV1;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    /* Initialization error */
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                               | RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
+                               |RCC_CLOCKTYPE_PCLK3;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSIS;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB3CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2) != HAL_OK)
+  {
+    /* Initialization error */
+    Error_Handler();
   }
 }
 
@@ -345,6 +432,7 @@ void HAL_SYSTICK_Callback(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

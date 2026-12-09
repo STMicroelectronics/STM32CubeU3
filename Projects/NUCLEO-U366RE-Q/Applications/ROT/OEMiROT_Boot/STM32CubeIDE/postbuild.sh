@@ -87,11 +87,13 @@ ns_data_init_xml="$provisioningdir/$bootpath/Images/${project}_NS_Data_Init_Imag
 if [ "$oemurot_enabled" == "1" ]; then
   oemurot_code_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Code_Image.xml"
   oemurot_code_init_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Code_Init_Image.xml"
+  oemurot_data_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Data_Image.xml"
+  oemurot_data_init_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Data_Init_Image.xml"
 fi
 
 #=================================================================================================
-# Variables for image xml configuration(ROT_Provisioning\%bootpath%\Images)
-# relative path from ROT_Provisioning\%bootpath%\Images directory to retrieve binary files
+# Variables for image xml configuration(ROT_Provisioning\bootpath\Images)
+# relative path from ROT_Provisioning\bootpath\Images directory to retrieve binary files
 #=================================================================================================
 auth_s_xml_field="Authentication secure key"
 auth_ns_xml_field="Authentication non secure key"
@@ -136,7 +138,7 @@ if [ "$oemurot_enabled" == "1" ]; then
   if [ $? != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %img_config% ============================================================
+# ============================================================ Update img_config ============================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b first_boot_stage -m RE_OEMIROT_FIRST_BOOT_STAGE --decimal --vb $img_config >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -161,12 +163,12 @@ source $img_config
 
 if [ "$first_boot_stage" == "1" ]; then
 echo "OEMiROT_Boot is generated for OEMIROT_FIRST_BOOT_STAGE. Do not change any scripts!"
-echo "copying ../Binary/OEMiROT_Boot.bin in %provisioningdir%/OEMiRoT_OEMuRoT/Binary/"
+echo "copying ../Binary/OEMiROT_Boot.bin in provisioningdir/OEMiRoT_OEMuRoT/Binary/"
 cp ../Binary/OEMiROT_Boot.bin $provisioningdir/OEMiRoT_OEMuRoT/Binary
 exit 0
 fi
 
-# ============================================================ Update %regression% =====================================================================
+# ============================================================ Update regression =====================================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b secbootadd0 -m  RE_BL2_BOOT_ADDRESS  -d 0x80 $regression --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -175,7 +177,7 @@ $python$applicfg flash --layout $preprocess_bl2_file -b flashsectnbr -m  RE_FLAS
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %ob_flash_programming% ============================================================
+# ============================================================ Update ob_flash_programming ============================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b keyaddress -m  RE_BL2_PERSO_ADDRESS $ob_flash_programming --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -270,7 +272,7 @@ $python$applicfg flash --layout $preprocess_bl2_file -b hdp2_end -m RE_BL2_HDP_E
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %postbuild_appli% ============================================================
+# ============================================================ Update postbuild_appli ============================================================
 if [ "$app_full_secure" == "0" ]; then
   $python$applicfg flash --layout $preprocess_bl2_file -b image_s_size -m  RE_IMAGE_FLASH_SECURE_IMAGE_SIZE $postbuild_appli --vb >> $current_log_file 2>&1
   ret=$?
@@ -285,7 +287,7 @@ if [ "$app_full_secure" == "0" ]; then
   if [ $ret != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %ns_code_xml% ============================================================
+# ============================================================ Update ns_code_xml ============================================================
 if [ "$app_full_secure" == "0" ]; then
   $python$applicfg xmlname --layout $preprocess_bl2_file -m RE_APP_IMAGE_NUMBER -n "$auth_ns_xml_field" -sn "$auth_s_xml_field" -v 1 -c k $ns_code_xml --vb >> $current_log_file 2>&1
   ret=$?
@@ -312,7 +314,7 @@ if [ "$app_full_secure" == "0" ]; then
   if [ $ret != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %s_code_xml% ============================================================
+# ============================================================ Update s_code_xml ============================================================
 $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_IMAGE_SIZE -c S $s_code_xml --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -333,7 +335,7 @@ $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_I
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %ns_data_xml% ============================================================
+# ============================================================ Update ns_data_xml ============================================================
 if [ "$app_full_secure" == "0" ]; then
   $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -c S $ns_data_xml --vb >> $current_log_file 2>&1
   ret=$?
@@ -356,7 +358,7 @@ if [ "$app_full_secure" == "0" ]; then
   if [ $ret != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %s_data_xml% ============================================================
+# ============================================================ Update s_data_xml ============================================================
 $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -c S $s_data_xml --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -377,7 +379,26 @@ $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_D
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %appli_flash_layout% ============================================================
+# ========================================================== Update oemirot_data_xml ================================================================
+if [ "$oemurot_enabled" == "1" ]; then
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_SIZE -c S $oemurot_data_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $oemurot_data_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $oemurot_data_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then  error; fi
+
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_SIZE -c S $oemurot_data_init_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+fi
+
+# ============================================================ Update appli_flash_layout ============================================================
 $python$applicfg setdefine --layout $preprocess_bl2_file -m RE_OVER_WRITE -n MCUBOOT_OVERWRITE_ONLY -v 1 $appli_flash_layout --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -495,6 +516,22 @@ ret=$?
 if [ $ret != 0 ]; then error; fi
 
 $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_2_SIZE -n OEMIROT_AREA_2_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+ret=$?
+if [ $ret != 0 ]; then error; fi
+
+$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_OFFSET -n OEMIROT_AREA_4_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+ret=$?
+if [ $ret != 0 ]; then error; fi
+
+$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_SIZE -n OEMIROT_AREA_4_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+ret=$?
+if [ $ret != 0 ]; then error; fi
+
+$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_OFFSET -n OEMIROT_AREA_6_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+ret=$?
+if [ $ret != 0 ]; then error; fi
+
+$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_SIZE -n OEMIROT_AREA_6_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
 

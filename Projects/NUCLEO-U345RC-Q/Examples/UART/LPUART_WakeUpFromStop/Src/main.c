@@ -166,12 +166,14 @@ int main(void)
   /* Otherwise the Systick interrupt will wake up the device within 1ms     */
   /* (HAL time base).                                                       */
   HAL_SuspendTick();
+  HAL_PWREx_EnableUltraLowPowerMode();
   HAL_PWR_EnterSTOPMode(PWR_LOWPOWERMODE_STOP2, PWR_STOPENTRY_WFI);
+  HAL_PWREx_DisableUltraLowPowerMode();
   /* Resume Tick interrupt if disabled prior to STOP mode entry */
   HAL_ResumeTick();
 
   /* The board receives the message from the other board. Message reception wakes up the board. */
-  /* Swicth On LD2  */
+  /* Switch On LD2  */
   BSP_LED_On(LD2);
   /* At that point, MCU has been awoken:  has been turned back on ; Wake Up based on RXNE flag successful */
   SystemClock_Config_fromSTOP();
@@ -355,8 +357,8 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(USER_BUTTON_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI13_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(EXTI13_IRQn);
+  HAL_NVIC_SetPriority(USER_BUTTON_EXTI_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(USER_BUTTON_EXTI_IRQn);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
   /* USER CODE END MX_GPIO_Init_2 */
@@ -464,6 +466,7 @@ static uint16_t Buffercmp(uint8_t *pBuffer1, uint8_t *pBuffer2, uint16_t BufferL
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

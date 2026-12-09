@@ -73,6 +73,9 @@ system (SYSCLK) to run with HSI as source clock. Additionally, MSIK is
 enabled as kernel clock source for LPUART1 (about 6 MHz) to demonstrate
 LPUART wake-up capabilities. Each time board 1 is awoken, the system
 clock (SYSCLK) is restored.</p>
+<p>ULPMEN is enabled for this STM32U345RC-Q Stop 2 example, That
+guidance states ULPMEN enables discontinuous BOR0 monitoring in Stop 2.
+If BORH or PVD is enabled, monitoring is forced to continuous mode.</p>
 <p>The LPUART is configured as follows:</p>
 <pre><code>- BaudRate = 115200 baud
 - Word Length = 8 bits (8 data bits, no parity bit)
@@ -88,9 +91,9 @@ Enabled(<span class="citation" data-cites="3.3V">@3.3V</span>))</b></h4>
 <li>Board1 with Stop 2 mode (<span class="citation" data-cites="3.3V">@3.3V</span>)</li>
 </ol>
 <ul>
-<li>Current Consumption during Stop 2 mode ~26 - 27 µA (with LPUART1
+<li>Current Consumption during Stop 2 mode ~19-21 µA (with LPUART1
 wake-up enabled and MSIK as LPUART kernel clock)</li>
-<li>Current Consumption during run mode 484.8 µA</li>
+<li>Current Consumption during run mode 469.8 µA</li>
 </ul>
 <ol start="2" type="1">
 <li>Board2 (<span class="citation" data-cites="3.3V">@3.3V</span>)</li>

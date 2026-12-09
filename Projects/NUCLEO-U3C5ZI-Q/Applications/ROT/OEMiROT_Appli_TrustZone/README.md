@@ -32,6 +32,11 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, Security, MPU
 
 ### <b>Directory contents</b>
 
+  - OEMiROT_Appli_TrustZone/EWARM/startup_stm32u3c5xx.s                                          Startup file in s
+  - OEMiROT_Appli_TrustZone/MDK-ARM/startup_stm32u3c5xx.s                                        Startup file in s
+  - OEMiROT_Appli_TrustZone/STM32CubeIDE/Secure/Application/Startup/startup_stm32u3c5zitx.s      Startup file in s
+  - OEMiROT_Appli_TrustZone/STM32CubeIDE/NonSecure/Application/Startup/startup_stm32u3c5zitx.s   Startup file in s
+
   - OEMiROT_Appli_TrustZone/Secure_nsclib/appli_flash_layout.h          Flash mapping for appli NS & S
   - OEMiROT_Appli_TrustZone/Secure_nsclib/appli_region_defs.h           RAM and FLASH regions definitions for appli NS & S
 
@@ -47,7 +52,6 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, Security, MPU
   - OEMiROT_Appli_TrustZone/Secure/Src/low_level_flash.c                Flash Low level interface
   - OEMiROT_Appli_TrustZone/Secure/Src/main.c                           Secure Main program
   - OEMiROT_Appli_TrustZone/Secure/Src/secure_nsc.c                     Secure Non-secure callable functions
-  - OEMiROT_Appli_TrustZone/Secure/Src/startup_stm32u3xx.c              Startup file in c
   - OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_hal_msp.c              Secure HAL MSP module
   - OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_it.c                   Secure Interrupt handlers
   - OEMiROT_Appli_TrustZone/Secure/Src/system_stm32u3xx_s.c             Secure STM32U3xx system clock configuration file

@@ -1,0 +1,137 @@
+/**
+  ******************************************************************************
+  * @file    low_level_rng.c
+  * @author  MCD Application Team
+  * @brief   Low Level Interface module to use STM32 RNG Ip
+  *          This file provides mbed-crypto random generataor
+  *
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2022-2024 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+#include "low_level_rng.h"
+#include "stm32_hal.h"
+#include "bootutil/bootutil_log.h"
+
+extern void Error_Handler(void);
+
+static RNG_HandleTypeDef handle;
+static uint8_t users = 0;
+
+#define COMPILER_BARRIER() __ASM __IO("" : : : "memory")
+
+static uint8_t atomic_incr_u8(__IO uint8_t *valuePtr, uint8_t delta)
+{
+  COMPILER_BARRIER();
+  uint8_t newValue;
+  do
+  {
+    newValue = __LDREXB(valuePtr) + delta;
+  } while (__STREXB(newValue, valuePtr));
+  COMPILER_BARRIER();
+  return newValue;
+}
+
+void RNG_Init(void)
+{
+  uint32_t dummy;
+  /*  We're only supporting a single user of RNG */
+  if (atomic_incr_u8(&users, 1) > 1)
+  {
+    Error_Handler();
+  }
+
+  /* Select RNG clock source */
+  __HAL_RCC_RNG_CONFIG(RCC_RNGCLKSOURCE_HSI48);
+
+  /* RNG Peripheral clock enable */
+  __HAL_RCC_RNG_CLK_ENABLE();
+
+  /* Initialize RNG instance */
+  handle.Instance = RNG;
+  handle.State = HAL_RNG_STATE_RESET;
+  handle.Lock = HAL_UNLOCKED;
+
+  if (HAL_RNG_Init(&handle) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /* first random number generated after setting the RNGEN bit should not be used */
+  HAL_RNG_GenerateRandomNumber(&handle, &dummy);
+}
+
+void RNG_GetBytes(uint8_t *output, size_t length, size_t *output_length)
+{
+  uint8_t tries = 0;
+  __IO uint8_t random[4];
+  *output_length = 0;
+
+  /* Get Random byte */
+  while (*output_length < length)
+  {
+    if (HAL_RNG_GenerateRandomNumber(&handle, (uint32_t *)random) != HAL_OK)
+    {
+      /* retry when random number generated are not immediately available */
+      if (tries < 3)
+      {
+        if (HAL_RNG_GetError(&handle) != HAL_RNG_ERROR_SEED)
+        {
+          BOOT_LOG_ERR("RNG error. Reseting");
+          Error_Handler();
+        }
+        if (HAL_RNGEx_RecoverSeedError(&handle) != HAL_OK)
+        {
+          BOOT_LOG_ERR("RNG error. Reseting (Recover error)");
+          Error_Handler();
+        }
+        tries++;
+      }
+      else
+      {
+        BOOT_LOG_ERR("RNG error. Reseting (max retry)");
+        Error_Handler();
+      }
+    }
+    else
+    {
+      for (uint8_t i = 0; (i < 4) && (*output_length < length) ; i++)
+      {
+        *output++ = random[i];
+        *output_length += 1;
+        random[i] = 0;
+      }
+    }
+  }
+}
+
+void RNG_DeInit(void)
+{
+  /*Disable the RNG peripheral */
+  HAL_RNG_DeInit(&handle);
+  /* RNG Peripheral clock disable - assume we're the only users of RNG  */
+  __HAL_RCC_RNG_CLK_DISABLE();
+
+  users = 0;
+}
+
+#if defined(MBEDTLS_ENTROPY_HARDWARE_ALT)
+/* Provide entropy source to mbedtls */
+int mbedtls_hardware_poll(void *data, unsigned char *output, size_t len, size_t *olen)
+{
+  RNG_GetBytes(output, len, olen);
+  if (*olen != len)
+  {
+    return MBEDTLS_ERR_ENTROPY_SOURCE_FAILED;
+  }
+  return 0;
+}
+#endif

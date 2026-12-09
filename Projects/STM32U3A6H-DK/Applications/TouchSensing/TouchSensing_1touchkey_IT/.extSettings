@@ -1,0 +1,8 @@
+[ProjectFiles]
+HeaderPath=..\..\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Inc;..\..\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Inc\Legacy;..\..\..\..\..\..\Drivers\CMSIS\Include;..\..\..\..\..\..\Drivers\CMSIS\Device\ST\STM32U3xx\Include;..\..\..\..\..\..\Drivers\BSP\STM32U3A6H-DK;..\..\..\..\..\..\Drivers\BSP\Components\Common;..\..\..\..\..\..\Drivers\BSP\Components\st77916
+[Others]
+Define=
+HALModule=FMC;LCD;TSC;SRAM;
+[Groups]
+Drivers/BSP/STM32U3A6H-DK=../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery.c;../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery_lcd.c;
+Drivers/BSP/Components/st77916=../../../../../../Drivers/BSP/Components/st77916/st77916.c;../../../../../../Drivers/BSP/Components/st77916/st77916_reg.c;

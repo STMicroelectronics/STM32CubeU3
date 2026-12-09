@@ -110,9 +110,9 @@ UINT MX_USBX_Device_Init(VOID)
 
 /**
   * @brief  MX_USBX_Device_Stack_Init
-  *         Intialization of USB Device.
-  *         Initialize the device stack, register of device class stack
-  *         Register of the usb device controller
+  *         Initialization of the USB Device.
+  *         Initialize the device stack, register the device class stack
+  *         register the USB device controller.
   * @param  None
   * @retval ret
   */
@@ -206,9 +206,10 @@ UINT MX_USBX_Device_Stack_Init(void)
 
 /**
   * @brief  MX_USBX_Device_Stack_DeInit
-  *         Unitialization of USB Device.
-  *         uninitialize the device stack, unregister of device class stack
-  *         unregister of the usb device controller
+  *         Uninitialization of the USB Device.
+  *         Uninitialize the device stack, unregister the device class stack
+  *         unregister the USB device controller.
+  * @param  None
   * @retval ret
   */
 UINT MX_USBX_Device_Stack_DeInit(void)

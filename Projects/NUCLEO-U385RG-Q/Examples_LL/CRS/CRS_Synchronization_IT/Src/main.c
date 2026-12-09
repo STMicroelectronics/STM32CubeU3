@@ -111,6 +111,9 @@ int main(void)
   /* SysTick_IRQn interrupt configuration */
   NVIC_SetPriority(SysTick_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),15, 0));
 
+  /* Enable PWR clock interface */
+  LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
+
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -236,6 +239,11 @@ int main(void)
   */
 void SystemClock_Config(void)
 {
+  LL_PWR_SetRegulatorSupply(LL_PWR_SMPS_SUPPLY);
+
+  while(LL_PWR_IsActiveFlag_REGULATOR()!=1)
+  {
+  }
   /** Enable Epod Booster
   */
   LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
@@ -353,8 +361,8 @@ static void MX_GPIO_Init(void)
   LL_GPIO_Init(LD2_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
-  NVIC_SetPriority(EXTI13_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),0, 0));
-  NVIC_EnableIRQ(EXTI13_IRQn);
+  NVIC_SetPriority(USER_BUTTON_EXTI_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),0, 0));
+  NVIC_EnableIRQ(USER_BUTTON_EXTI_IRQn);
 
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */
@@ -656,6 +664,7 @@ void CRS_Handler_Callback(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

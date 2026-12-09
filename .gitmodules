@@ -62,3 +62,11 @@
 	path = Drivers/BSP/STM32U366E-DK
 	url = https://github.com/STMicroelectronics/stm32u366e-dk-bsp.git
 	branch = main
+[submodule "Middlewares/ST/hsp_engine"]
+	path = Middlewares/ST/hsp_engine
+	url = https://github.com/STMicroelectronics/stm32-mw-hsp-engine.git
+	branch = main
+[submodule "Middlewares/Third_Party/mbedtls"]
+	path = Middlewares/Third_Party/mbedtls
+	url = https://github.com/STMicroelectronics/stm32-mw-mbedtls.git
+	branch = main

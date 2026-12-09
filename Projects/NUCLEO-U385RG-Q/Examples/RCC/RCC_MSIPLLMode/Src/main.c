@@ -450,7 +450,7 @@ static void MSIRC1_PLL_LSEConfig(void)
   /* Set Flash latency before modifying MSIS frequency */
   __HAL_FLASH_SET_LATENCY(FLASH_LATENCY_1);
 
-  /* Reconfigure MSIS nd configure LSE for MSI PLL source */
+  /* Reconfigure MSIS and configure LSE for MSI PLL source */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSIS | RCC_OSCILLATORTYPE_LSE;
   RCC_OscInitStruct.MSISState = RCC_MSI_ON;
   RCC_OscInitStruct.MSISSource = RCC_MSI_RC1;
@@ -521,6 +521,7 @@ static void SystemClockSwitch_HSI(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

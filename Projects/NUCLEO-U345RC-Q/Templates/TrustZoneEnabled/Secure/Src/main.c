@@ -31,6 +31,10 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+/* Non-secure Vector table to jump to (internal Flash second half here)       */
+/* Caution: address must correspond to non-secure internal Flash where is     */
+/*          mapped in the non-secure vector table                             */
+#define VTOR_TABLE_NS_START_ADDR  0x08020000UL
 
 /* USER CODE END PD */
 
@@ -125,16 +129,15 @@ int main(void)
   */
 static void NonSecure_Init(void)
 {
-  uint32_t vtor_ns;
   funcptr_NS NonSecure_ResetHandler;
 
-  vtor_ns = SCB_NS->VTOR;
+  SCB_NS->VTOR = VTOR_TABLE_NS_START_ADDR;
 
   /* Set non-secure main stack (MSP_NS) */
-  __TZ_set_MSP_NS((*(uint32_t *)vtor_ns));
+  __TZ_set_MSP_NS((*(uint32_t *)VTOR_TABLE_NS_START_ADDR));
 
   /* Get non-secure reset handler */
-  NonSecure_ResetHandler = (funcptr_NS)(*((uint32_t *)((vtor_ns) + 4U)));
+  NonSecure_ResetHandler = (funcptr_NS)(*((uint32_t *)((VTOR_TABLE_NS_START_ADDR) + 4U)));
 
   /* Start non-secure state software application */
   NonSecure_ResetHandler();
@@ -291,6 +294,7 @@ static void MX_ICACHE_Init(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

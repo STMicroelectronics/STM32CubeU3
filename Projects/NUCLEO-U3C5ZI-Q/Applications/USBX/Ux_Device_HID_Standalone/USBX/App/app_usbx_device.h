@@ -27,13 +27,14 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "ux_api.h"
+#include "main.h"
 #include "ux_device_class_hid.h"
 #include "ux_device_mouse.h"
 #include "ux_device_descriptors.h"
 #include "ux_dcd_stm32.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "main.h"
+
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

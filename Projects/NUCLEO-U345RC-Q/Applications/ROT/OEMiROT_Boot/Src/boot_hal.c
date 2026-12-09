@@ -231,9 +231,6 @@ void boot_platform_quit(struct boot_arm_vector_table *vector)
   /* Update run time protections for application execution */
   LL_SECU_UpdateRunTimeProtections();
 
-  /* set the secure vector */
-  SCB->VTOR = (uint32_t)vector;
-
   vt = (struct boot_arm_vector_table *)vector;
   /* Check Flow control state */
   FLOW_CONTROL_CHECK(uFlowProtectValue, FLOW_CTRL_STAGE_3_A);

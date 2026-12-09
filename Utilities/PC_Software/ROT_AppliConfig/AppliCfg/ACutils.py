@@ -193,8 +193,14 @@ class SCRIPT_APPLI(MANAGE_FILE):
             return False
     def save(self)->bool:
         try:
+            new_content = "".join(self.__lines)
+            if os.path.isfile(self._filename):
+                with open(self._filename, "r") as f:
+                    if f.read() == new_content:
+                        self._logs.info("No file update needed (%s)" % self.name())
+                        return True
             f = open(self._filename, "w")
-            f.write("".join(self.__lines))
+            f.write(new_content)
             f.close()
             self._logs.info("File (%s) saved" % self.name())
             return True
@@ -453,9 +459,15 @@ class SCRIPT_APPLI(MANAGE_FILE):
 
     def save(self):
         if hasattr(self,'_SCRIPT_APPLI__lines'):
+            new_content = "".join(self.__lines)
+            if os.path.isfile(self._filename):
+                with open(self._filename, "r") as f:
+                    if f.read() == new_content:
+                        self._logs.info("No file update needed (%s)" % self.name())
+                        return
             self._logs.info("Saving file modification")
             with open(self._filename, "w") as f:
-                f.write("".join(self.__lines))
+                f.write(new_content)
                 f.close()
         else:
             self._logs.info("No data in %s"%self.name())

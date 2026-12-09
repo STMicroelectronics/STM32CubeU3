@@ -276,11 +276,11 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(USBC_DETECT_GPIO_Port, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI2_IRQn, 5, 0);
-  HAL_NVIC_EnableIRQ(EXTI2_IRQn);
+  HAL_NVIC_SetPriority(USBC_DETECT_EXTI_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(USBC_DETECT_EXTI_IRQn);
 
-  HAL_NVIC_SetPriority(EXTI3_IRQn, 7, 0);
-  HAL_NVIC_EnableIRQ(EXTI3_IRQn);
+  HAL_NVIC_SetPriority(BUTTON_USER_EXTI_IRQn, 7, 0);
+  HAL_NVIC_EnableIRQ(BUTTON_USER_EXTI_IRQn);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
@@ -315,6 +315,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

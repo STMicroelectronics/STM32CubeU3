@@ -108,7 +108,7 @@ IF !errorlevel! NEQ 0 goto :error
 call %img_config%
 
 :: ============================================================ Update %regression% =====================================================================
-set "command=%python%%applicfg% flash --layout %preprocess_bl2_file% -b secbootadd0 -m  RE_BL2_BOOT_ADDRESS  -d 0x80 %regression% --vb > %current_log_file% 2>>&1"
+set "command=%python%%applicfg% flash --layout %preprocess_bl2_file% -b secbootadd0 -m  RE_BL2_BOOT_ADDRESS  -d 0x80 %regression% --vb >> %current_log_file% 2>>&1"
 %command%
 IF !errorlevel! NEQ 0 goto :error
 

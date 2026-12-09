@@ -35,6 +35,7 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
 static void SystemClock_Config(void);
+static void MX_ICACHE_Init(void);
 static void Error_Handler(void);
 
 #ifdef __GNUC__
@@ -67,6 +68,7 @@ int main(void)
 
   v1 = BSP_GetVersion();
 
+  MX_ICACHE_Init();
   BSP_LED_Init(LED3);
 
   BSP_LED_On(LED3);
@@ -151,6 +153,39 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+}
+
+/**
+
+  * @brief ICACHE Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_ICACHE_Init(void)
+{
+
+  /* USER CODE BEGIN ICACHE_Init 0 */
+
+  /* USER CODE END ICACHE_Init 0 */
+
+  /* USER CODE BEGIN ICACHE_Init 1 */
+
+  /* USER CODE END ICACHE_Init 1 */
+
+  /** Enable instruction cache in 1-way (direct mapped cache)
+  */
+  if (HAL_ICACHE_ConfigAssociativityMode(ICACHE_1WAY) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_ICACHE_Enable() != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN ICACHE_Init 2 */
+
+  /* USER CODE END ICACHE_Init 2 */
+
 }
 
 /**

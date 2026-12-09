@@ -27,6 +27,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "ux_api.h"
+#include "main.h"
 #include "ux_device_class_hid.h"
 #include "ux_device_mouse.h"
 #include "ux_device_descriptors.h"

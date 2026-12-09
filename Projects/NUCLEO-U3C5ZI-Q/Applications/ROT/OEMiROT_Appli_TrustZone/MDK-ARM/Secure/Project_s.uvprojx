@@ -507,14 +507,14 @@
               <FilePath>../../Secure/Src/low_level_device.c</FilePath>
             </File>
             <File>
-              <FileName>startup_stm32u3xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Secure\Src\startup_stm32u3xx.c</FilePath>
-            </File>
-            <File>
               <FileName>stm32u3xx_hal_msp.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Secure\Src\stm32u3xx_hal_msp.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_stm32u3c5xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>..\startup_stm32u3c5xx.s</FilePath>
             </File>
           </Files>
         </Group>

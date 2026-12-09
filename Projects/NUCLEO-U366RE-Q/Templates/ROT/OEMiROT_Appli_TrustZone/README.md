@@ -49,6 +49,9 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, MPU
 
 ### <b>Directory contents</b>
 
+  - OEMiROT_Appli_TrustZone/EWARM/startup_stm32u366xx.s           STM32U3xx startup file
+  - OEMiROT_Appli_TrustZone/MDK-ARM/startup_stm32u366xx.s         STM32U3xx startup file
+
   - OEMiROT_Appli_TrustZone/Secure/Inc/main.h                      Header file for main.c
   - OEMiROT_Appli_TrustZone/Secure/Inc/partition_stm32u385xx.h     STM32U3xx Device System Configuration file
   - OEMiROT_Appli_TrustZone/Secure/Inc/stm32u3xx_hal_conf.h        HAL configuration file
@@ -60,7 +63,6 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, MPU
   - OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_hal_msp.c         Secure HAL MSP file
   - OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_it.c              Secure Interrupt handlers
   - OEMiROT_Appli_TrustZone/Secure/Src/system_stm32u3xx_s.c        Secure STM32U3xx system clock configuration file
-  - OEMiROT_Appli_TrustZone/Secure/Src/startup_stm32u3xx.c         Secure STM32U3xx startup file
   - OEMiROT_Appli_TrustZone/Secure_nsclib/secure_nsc.h             Header file for nonsecure callable functions
   - OEMiROT_Appli_TrustZone/NonSecure/Inc/main.h                   Header file for main.c
   - OEMiROT_Appli_TrustZone/NonSecure/Inc/stm32u3xx_hal_conf.h     HAL configuration file
@@ -71,7 +73,6 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, MPU
   - OEMiROT_Appli_TrustZone/NonSecure/Src/stm32u3xx_hal_msp.c      Non secure HAL MSP file
   - OEMiROT_Appli_TrustZone/NonSecure/Src/stm32u3xx_it.c           Non secure Interrupt handlers
   - OEMiROT_Appli_TrustZone/NonSecure/Src/system_stm32u3xx_ns.c    Non secure System init file
-  - OEMiROT_Appli_TrustZone/NonSecure/Src/startup_stm32u3xx.c      Non Secure ST32U3xx Startup file
   - OEMiROT_Appli_TrustZone/Binary                                 Application firmware image (application binary + MCUBoot header and metadata)
 
 ### <b>Hardware and Software environment</b>

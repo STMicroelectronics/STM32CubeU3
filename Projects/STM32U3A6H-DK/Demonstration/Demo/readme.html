@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../_htmresc/mini-st_2020.css" />
+</head>
+<body>
+<h2 id="demo-description"><b>Demo Description</b></h2>
+<p>The STM32Cube demonstration platform comes on top of STM32Cube as a
+firmware package that offers a full set of software components based on
+a modular architecture. All modules can be reused separately in
+standalone applications.</p>
+<p>This demonstration is based on the STM32Cube HAL, BSP, component
+drivers, and Touch Sensing middleware components and runs on the
+STM32U3A6H-DK board.</p>
+<h3 id="demonstration-overview"><b>Demonstration Overview</b></h3>
+<p>At startup, once the “STM32U3A6H-DK DEMO” intro completes, the
+supported demos are shown on the TFT LCD through the LCD2 BSP
+interface.</p>
+<p>Use the joystick keys UP and DOWN to browse the demos. Use SEL or
+RIGHT to launch the selected demo.</p>
+<p>The current demonstration menu contains these entries:</p>
+<ul>
+<li>TOUCH</li>
+<li>ULP</li>
+<li>MIC</li>
+<li>IMU</li>
+<li>TFT</li>
+<li>TOF</li>
+</ul>
+<h3 id="menu-navigation"><b>Menu Navigation</b></h3>
+<p>Joystick actions:</p>
+<ul>
+<li>RIGHT or SEL: launch the selected application or enter a
+sub-menu.</li>
+<li>LEFT: return to the upper menu level or exit the running demo.</li>
+<li>DOWN: move to the next menu item.</li>
+<li>UP: move to the previous menu item.</li>
+</ul>
+<p>Joystick actions are debounced and handled as press-and-release
+events so that one joystick action produces one menu transition.</p>
+<p>In the ULP demo, one debounced LEFT press returns to the main menu.
+In the MIC, IMU, TFT, and TOF demos, press and hold LEFT to exit.</p>
+<h3 id="leds"><b>LEDs</b></h3>
+<ul>
+<li>LED1 is the green LED, LED2 is the red LED, and LED3 is the blue
+LED.</li>
+<li>During board-level hardware initialization, all three LEDs are
+turned ON.</li>
+<li>Entering the ultra-low-power demo turns all three LEDs OFF.</li>
+<li>In the TouchWakeup demo, LED3 (blue) turns ON when a touch is
+detected.</li>
+<li>In the TouchWakeup demo, LED3 turns OFF before the demo prints the
+STOP2 entry message and re-enters STOP2.</li>
+<li>In the ultra-low-power demo, LED3 (blue) is used as the activity
+indicator while the low-power mode selection screen is active and after
+wakeup processing resumes.</li>
+</ul>
+<h3 id="lcd-behavior-and-hardware-limitation"><b>LCD Behavior And
+Hardware Limitation</b></h3>
+<ul>
+<li>The STM32U3A6H-DK provides a ST77916 TFT LCD.</li>
+<li>The two displays share board hardware resources and cannot be
+operated together reliably for this demonstration.</li>
+<li>To avoid display-resource conflicts, this demonstration
+intentionally uses the TFT LCD only. All menu, status, measurement,
+message, and graphics output is routed through the LCD2 BSP API.</li>
+<li>LCD scrolling and explicit delays are blocking in this application
+flow.</li>
+<li>While a message is being scrolled or a delay is running, touch and
+joystick handling are not serviced by the demo logic.</li>
+</ul>
+<p>======================================== APPLICATIONS LIST
+========================================</p>
+<p>The current demonstration covers these STM32U3A6H-DK peripherals and
+external components:</p>
+<ul>
+<li><p>TFT LCD driven by the ST77916 controller for all demonstration
+output.</p></li>
+<li><p>VL53L8CXV0GC/1 time-of-flight ranging sensor.</p></li>
+<li><p>Joystick for menu navigation and demo control.</p></li>
+<li><p>Three user LEDs.</p></li>
+<li><p>CMM-4030DT-261075L-TR PDM microphone.</p></li>
+<li><p>Touch sensing button used by the touch wakeup flow.</p></li>
+<li><p>LSM6DSV16X 3-axis accelerometer and 3-axis gyroscope.</p></li>
+<li><h1 id="touchwakeuptouchsensing-demo">TouchWakeup/Touchsensing
+Demo</h1></li>
+</ul>
+<p>The TouchWakeup demo detects a touch on touch sensor button TS1.</p>
+<p>The touch demo displays centered two-line status messages on the TFT LCD. The current message sequence is:</p>
+<ul>
+<li><code>TOUCH SETUP</code> / <code>IN PROGRESS</code> while the touch-sensing setup and calibration loop runs.</li>
+<li><code>TOUCH SETUP</code> / <code>COMPLETE</code> after setup finishes.</li>
+<li><code>VALIDATING</code> / <code>TOUCH DETECTION</code> while the demo enters its touch-detection run state.</li>
+</ul>
+<p>Touch detection should be considered active after the <code>VALIDATING</code> / <code>TOUCH DETECTION</code> message has been displayed.</p>
+<p>The touch flow is:</p>
+<ol type="1">
+<li>Touch, comparator, RTC, and Touch Sensing middleware are
+initialized.</li>
+<li>The demo runs its setup and calibration loop.</li>
+<li>After setup completes, the demo enters run mode and starts the RTC
+wakeup timer with a 250 ms interval.</li>
+<li>On wakeup, touch state is checked.</li>
+<li>If touch is detected, LED3 turns ON and the TFT shows <code>WAKEUP</code> / <code>TOUCH DETECTED</code> on separate centered lines for 1 second.</li>
+<li>If touch is released after a detected touch, LED3 turns OFF and the TFT shows <code>ENTERING</code> / <code>STOP2 MODE</code> for 1 second.</li>
+<li>The TFT then shows <code>STOP2 MODE</code> / <code>ACTIVE</code> before the MCU re-enters STOP2 and waits for the next RTC wakeup.</li>
+</ol>
+<p>The status messages clear the TFT before drawing and are centered on separate rows. Status rendering and explicit delays are blocking, so touch and joystick input are not handled while those messages are displayed.</p>
+<ul>
+<li><h1 id="ultra-low-power-demo">Ultra Low Power Demo</h1></li>
+</ul>
+<p>Users can switch between ULP modes using the UP and DOWN joystick
+keys. RIGHT or SEL selects the highlighted mode.</p>
+<p>The current ULP mode list in the project is:</p>
+<ul>
+<li>STDBY</li>
+<li>SLEEP</li>
+<li>LP SLP</li>
+<li>STOP2</li>
+<li>STOP3</li>
+</ul>
+<p>The TFT LCD shows the selected mode name while browsing the menu.</p>
+<p>Before entering the selected ULP mode, the demo configures a default
+RTC wakeup timer to 0xFFFF with DIV16, which corresponds to
+approximately 32 seconds. STOP2, STOP3, and Standby use this interval.
+SLEEP and LP SLEEP replace the default timer with three RTC wake
+intervals of about 500 ms each.</p>
+<p>The TFT behavior is mode-dependent:</p>
+<ul>
+<li>Before entering any ULP mode, its name and estimated current are
+displayed for two seconds, followed immediately by a final TFT image
+update attempt.</li>
+<li>During the low-power interval of every mode, the CPU is halted and
+no TFT writes occur, so the last successfully written frame remains
+static. In Sleep and LP Sleep, FMC is not lost; it is idle. The demo
+performs three approximately 500 ms RTC wake cycles; after each wakeup,
+the CPU writes the next frame in a different color without
+reinitializing the ST77916 controller before entering sleep again. LED3
+is off while the CPU sleeps and turns on after each wake while the new
+frame is being written. After any ULP mode returns, LED3 is explicitly
+turned on.</li>
+<li>After Sleep or LP Sleep completes, the full TFT display is cleared
+before the selected mode label is shown, so the last image is not left
+behind the label.</li>
+<li>In STOP2 and STOP3, the MCU cannot access the TFT through FMC during
+the low-power interval, so no TFT writes occur and the last image
+remains static. STOP2 retains the image directly. STOP3 uses a low-power
+pull-up on PF11, which is connected to LCD_RST, to keep the ST77916 out
+of reset and retain the image. After wakeup, the system clock is
+restored and TFT writes resume without reinitializing the
+controller.</li>
+<li>In Standby, no TFT writes occur during the low-power interval. The
+PF11 low-power pull-up keeps LCD_RST released so the ST77916 retains the
+last image. The approximately 32-second RTC wake resets the MCU;
+application startup then reinitializes the TFT.</li>
+<li>The normal system clock is restored after low-power wakeup before
+TFT and joystick processing resumes.</li>
+</ul>
+<p>The TFT confirms wake, image-retention, and reset behavior, but it
+cannot measure current. The displayed current values are estimates;
+external current measurement is required to demonstrate the power-saving
+difference between SLEEP and LP SLEEP or between STOP2 and STOP3 on the
+board.</p>
+<ul>
+<li><h1 id="microphone-demo">Microphone Demo</h1></li>
+</ul>
+<p>The microphone demo uses the CMM-4030DT-261075L-TR PDM microphone
+path.</p>
+<ul>
+<li><p>The demo configures a 2 MHz PDM clock and 15.625 kHz PCM
+output.</p></li>
+<li><p>Captured audio is converted to PCM and displayed as synchronized
+EVT and RMS-based dBFS activity values on the TFT LCD.</p></li>
+<li><p><code>EVTxxx</code> shows the MDF sound activity event
+count.</p></li>
+<li><p><code>-xxDB</code> shows the microphone level in dBFS, referenced
+to the PCM16 full-scale value 32767. This is a relative digital audio
+level, not an acoustic dB SPL measurement.</p></li>
+<li><p>Debug WAV capture can be enabled by making MIC_DEBUG_WAV_CAPTURE
+1. The MIC demo records one second of mono 16-bit PCM at 15.625 kHz into
+RAM. This duration keeps the capture buffer within the project’s 64 KiB
+application RAM region.</p></li>
+<li><p>The TFT shows <code>RECxxx</code> while recording and
+<code>WAVOK</code> after a complete, frozen WAV image is ready. At
+<code>WAVOK</code>, halt the target and export exactly
+<code>MicDebugWavSizeBytes</code> bytes beginning at
+<code>MicDebugWavBuffer</code> as a <code>.wav</code> file. The expected
+completed size is 31,294 bytes: a 44-byte RIFF/WAVE header plus 31,250
+PCM bytes.</p></li>
+<li><p><code>MicDebugWavCapturedSamples</code>,
+<code>MicDebugWavCapturedBytes</code>,
+<code>MicDebugWavSizeBytes</code>, <code>MicDebugWavSampleRateHz</code>,
+and <code>MicDebugWavReady</code> are debugger-visible capture
+diagnostics. A valid completed capture has
+<code>MicDebugWavReady == 1</code>,
+<code>MicDebugWavCapturedSamples == 15625</code>, and
+<code>MicDebugWavSizeBytes == 31294</code>.</p></li>
+<li><h1 id="motion-sensor-demo">Motion Sensor Demo</h1></li>
+</ul>
+<p>The motion demo uses the LSM6DSV16X 3-axis accelerometer and 3-axis
+gyroscope.</p>
+<ul>
+<li><p>The TFT LCD shows accelerometer X-axis data by default.</p></li>
+<li><p>Pressing SEL toggles the display to gyroscope Z-axis
+data.</p></li>
+<li><p>The demo uses the board motion-sensor BSP wrapper with I3C1
+selected by default. I2C3 remains an optional legacy selection through
+<code>STM32U3A6H_DK_LSM6DSV16X_BUS</code>.</p></li>
+<li><h1 id="tft-lcd-demo">TFT LCD Demo</h1></li>
+</ul>
+<p>The TFT demo uses the ST77916-driven color LCD.</p>
+<ul>
+<li><p>The demo initializes the TFT panel through the BSP LCD2
+API.</p></li>
+<li><p>Color fills and geometry primitives are drawn on the TFT
+panel.</p></li>
+<li><h1 id="time-of-flight-demo">Time-of-Flight Demo</h1></li>
+</ul>
+<p>The time-of-flight demo uses the VL53L8CXV0GC/1 ranging sensor.</p>
+<ul>
+<li>The demo uses the board ranging BSP wrapper over the I2C3 bus.</li>
+<li>The sensor is configured in 4x4 continuous ranging mode with a 20 ms
+timing budget and 10 Hz measurement frequency.</li>
+<li>The demo starts blocking continuous ranging and scans all 16 zones
+in each frame.</li>
+<li>For every frame, the TFT LCD displays the minimum valid measured
+distance among all active zones.</li>
+<li>The current implementation does not visualize all zones
+individually; it reduces the ranging result to the nearest valid target
+distance.</li>
+</ul>
+<h4 id="notes"><b>Notes</b></h4>
+<ol type="1">
+<li><p>Care must be taken when using HAL_Delay(). This function provides
+accurate delay in milliseconds based on a variable incremented in the
+SysTick ISR. If HAL_Delay() is called from a peripheral ISR process,
+then the SysTick interrupt must have higher priority (numerically lower)
+than the peripheral interrupt. Otherwise the caller ISR process will be
+blocked.</p></li>
+<li><p>The application must keep the SysTick time base at 1 millisecond
+to ensure correct HAL operation.</p></li>
+<li><p>Because several demo flows use blocking LCD scrolling and delay
+calls, reaction time to joystick or touch input depends on the currently
+active screen and processing path.</p></li>
+<li><p>The microphone dBFS display is relative to digital full scale and
+should not be interpreted as a calibrated acoustic sound pressure
+level.</p></li>
+</ol>
+<h3 id="keywords"><b>Keywords</b></h3>
+<p>LCD, TFT, ST77916, VL53L8CX, joystick, LEDs, RTC, low power modes,
+touch sensing, microphone, CMM4030, LSM6DSV16X, motion sensor,
+time-of-flight</p>
+<h3 id="directory-contents"><b>Directory Contents</b></h3>
+<ul>
+<li>Demo/Src/main.c main program entry point</li>
+<li>Demo/Src/system_stm32u3xx.c STM32U3xx system clock configuration
+file</li>
+<li>Demo/Src/stm32u3xx_it.c interrupt handlers</li>
+<li>Demo/Src/stm32u3xx_hal_msp.c HAL MSP module</li>
+<li>Demo/Inc/main.h main program header file</li>
+<li>Demo/Inc/stm32u3xx_hal_conf.h HAL configuration file</li>
+<li>Demo/Inc/stm32u3xx_it.h interrupt handlers header file</li>
+<li>main_app/app_main.c demo menu and application implementation</li>
+<li>main_app/touchsensing.c touch middleware initialization wrapper</li>
+</ul>
+<h3 id="hardware-and-software-environment"><b>Hardware And Software
+Environment</b></h3>
+<ul>
+<li>This demonstration runs on STM32U3A6xx devices.</li>
+<li>This demonstration has been compiled with EWARM 9.20.1.</li>
+<li>This demonstration has been tested with the STMicroelectronics
+STM32U3A6H-DK board.</li>
+</ul>
+<h3 id="how-to-use-it"><b>How To Use It</b></h3>
+<p>To run the demonstration:</p>
+<ul>
+<li>Open the project in your preferred toolchain.</li>
+<li>Rebuild all files and load the image into target memory.</li>
+<li>Run the application.</li>
+<li>Use the joystick to browse and launch the individual demos.</li>
+</ul>
+</body>
+</html>

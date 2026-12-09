@@ -2,7 +2,7 @@
 /**
   ******************************************************************************
   * @file   app_hsp_engine_seq.c
-  * @brief  This file implements the application using Processing List 
+  * @brief  This file implements the application using Processing List
   ******************************************************************************
   *
   * Copyright (c) 2025 - 2026 STMicroelectronics.

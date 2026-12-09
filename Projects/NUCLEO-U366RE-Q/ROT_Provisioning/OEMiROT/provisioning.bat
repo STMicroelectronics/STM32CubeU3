@@ -28,6 +28,7 @@ if exist *.log del /f /q *.log
 :: Environment variable for path project
 set appli_dir=..\..\%oemirot_appli_path_project%
 set boot_dir=..\..\%oemirot_boot_path_project%
+set command_log="command.log"
 
 :: Get config updated by OEMiROT_Boot
 set img_config=%projectdir%/img_config.bat
@@ -226,7 +227,7 @@ if [%1] neq [AUTO] pause >nul
 set /p oem2_key=<"%oem2_password%"
 
 set "action=Programming oem2 password"
-%stm32programmercli% %connect_reset% -hardRst -lockRDP2 %oem2_key% >> %provisioning_log% 2>>&1
+call :log_and_run %stm32programmercli% %connect_reset% -hardRst -lockRDP2 %oem2_key%
 IF !errorlevel! NEQ 0 goto :step_error
 echo    * Provisioning of OEM2 key Done
 echo.
@@ -250,10 +251,10 @@ echo.
 set "action=Setting RDP level %RDP_level%"
 set current_log_file=%provisioning_log%
 echo    * %action%
-%stm32programmercli% %connect_no_reset% -ob RDP=%rdp_value% >> %provisioning_log% 2>>&1
+call :log_and_run %stm32programmercli% %connect_no_reset% -ob RDP=%rdp_value%
 echo.
 if "%rdp_value%" == "0xAA" (
-%stm32programmercli% %connect_hardware_reset% >> %provisioning_log% 2>>&1
+call :log_and_run %stm32programmercli% %connect_hardware_reset%
 goto final_execution )
 echo    * Please unplug USB cable and plug it again to recover SWD Connection.
 echo        Press any key to continue...
@@ -279,3 +280,13 @@ echo ===== See %current_log_file% for details. Then try again.
 echo =====
 cmd /k
 exit 1
+
+:: Command to log (batch compatible)
+:log_and_run
+:: Usage: call :log_and_run <command>
+:: Log the command as a single string
+echo %* >> %command_log%
+echo %* >> %provisioning_log%
+:: Run the command and append output to provisioning.log
+call %* >> %provisioning_log%
+goto :eof

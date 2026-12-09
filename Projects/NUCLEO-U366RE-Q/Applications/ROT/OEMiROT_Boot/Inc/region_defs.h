@@ -56,7 +56,7 @@
 #endif
 
 /*  This area in SRAM 2 is updated BL2 and can be lock to avoid any changes */
-#define BOOT_SHARED_DATA_SIZE                   0x400
+#define BOOT_SHARED_DATA_SIZE                   0
 #define BOOT_SHARED_DATA_BASE                   (_SRAM2_BASE_S + _SRAM2_SIZE_MAX - BOOT_SHARED_DATA_SIZE)
 
 /* IMAGE_CODE_SIZE is the space available for the software binary image.

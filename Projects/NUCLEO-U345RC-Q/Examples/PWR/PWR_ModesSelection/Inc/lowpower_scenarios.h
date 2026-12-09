@@ -63,20 +63,20 @@ static const char power_mode_select_msg[]    = " Select system power mode index:
 /* Low power buffer */
 static const char *const lowpower_mode_msg[] =
 {
-  " Power mode : RUN - 96 MHz                                   \r\n",
-  " Power mode : RUN - 48 MHz                                   \r\n",
-  " Power mode : SLEEP - 12 MHz                                 \r\n",
-  " Power mode : STOP1 - Full SRAM (SRAM 1 + 2 = 256KB)         \r\n",
-  " Power mode : STOP1 - 8-KByte SRAM                           \r\n",
-  " Power mode : STOP2 - Full SRAM (SRAM 1 + 2 = 256KB)         \r\n",
-  " Power mode : STOP2 - 8-KByte SRAM                           \r\n",
-  " Power mode : STOP3 - Full SRAM (SRAM 1 + 2 = 256KB)         \r\n",
-  " Power mode : STOP3 - 8-KByte SRAM                           \r\n",
-  " Power mode : STANDBY - 8-KByte SRAM retention + RTC + ULPMEN=1   \r\n",
-  " Power mode : STANDBY - No SRAM retention + RTC + ULPMEN=1    \r\n",
-  " Power mode : STANDBY - No SRAM retention + No RTC + ULPMEN=1 \r\n",
-  " Power mode : SHUTDOWN - w/ RTC                              \r\n",
-  " Power mode : SHUTDOWN - wo/ RTC                             \r\n",
+  " Power mode : RUN - 96 MHz                                              \r\n",
+  " Power mode : RUN - 48 MHz                                              \r\n",
+  " Power mode : SLEEP - 12 MHz                                            \r\n",
+  " Power mode : STOP1 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1         \r\n",
+  " Power mode : STOP1 - 8-KByte SRAM + ULPMEN=1                           \r\n",
+  " Power mode : STOP2 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1         \r\n",
+  " Power mode : STOP2 - 8-KByte SRAM + ULPMEN=1                           \r\n",
+  " Power mode : STOP3 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1         \r\n",
+  " Power mode : STOP3 - 8-KByte SRAM + ULPMEN=1                           \r\n",
+  " Power mode : STANDBY - 8-KByte SRAM retention + RTC + ULPMEN=1         \r\n",
+  " Power mode : STANDBY - No SRAM retention + RTC + ULPMEN=1              \r\n",
+  " Power mode : STANDBY - No SRAM retention + No RTC + ULPMEN=1           \r\n",
+  " Power mode : SHUTDOWN - w/ RTC                                         \r\n",
+  " Power mode : SHUTDOWN - wo/ RTC                                        \r\n",
 };
 
 /* Footer buffer */

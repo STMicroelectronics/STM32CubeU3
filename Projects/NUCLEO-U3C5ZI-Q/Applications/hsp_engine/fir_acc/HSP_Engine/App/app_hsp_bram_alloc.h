@@ -72,7 +72,7 @@ typedef struct {
 
   /* HSP BRAM Resources allocated statically */
   /* ... */
-  
+
   /* HSP BRAM Resources allocated dynamically */
   /* ... */
   hsp_filter_state_identifier_t fir_state_id;  /* BRAM FIR State Identifier */

@@ -232,7 +232,7 @@ int main(void)
   }
 
   /* Check destination buffer */
-  if (Buffercmp((uint8_t*)aDST_IncrementGather_Buffer, (uint8_t*)aIncrementGather_ExpectedResult_Buffer, GATHER_BUFFER_SIZE) != 0U)
+  if (Buffercmp((uint8_t*)aDST_IncrementGather_Buffer, (uint8_t*)aIncrementGather_ExpectedResult_Buffer, GATHER_BUFFER_SIZE * 4U) != 0U)
   {
     Error_Handler();
   }
@@ -255,7 +255,7 @@ int main(void)
   }
 
   /* Check destination buffer */
-  if (Buffercmp((uint8_t*)aDST_IncrementGather_Buffer, (uint8_t*)aSRC_Const_Buffer, GATHER_BUFFER_SIZE) != 0U)
+  if (Buffercmp((uint8_t*)aDST_IncrementScatter_Buffer, (uint8_t*)aSRC_Const_Buffer, SCATTER_BUFFER_SIZE * 4U) != 0U)
   {
     Error_Handler();
   }
@@ -278,7 +278,7 @@ int main(void)
   }
 
   /* Check destination buffer */
-  if (Buffercmp((uint8_t*)aDST_DecrementGather_Buffer, (uint8_t*)aDecrementGather_ExpectedResult_Buffer, GATHER_BUFFER_SIZE) != 0U)
+  if (Buffercmp((uint8_t*)aDST_DecrementGather_Buffer, (uint8_t*)aDecrementGather_ExpectedResult_Buffer, GATHER_BUFFER_SIZE * 4U) != 0U)
   {
     Error_Handler();
   }
@@ -301,7 +301,7 @@ int main(void)
   }
 
   /* Check destination buffer */
-  if (Buffercmp((uint8_t*)aDST_DecrementScatter_Buffer, (uint8_t*)aDecrementScatter_ExpectedResult_Buffer, GATHER_BUFFER_SIZE) != 0U)
+  if (Buffercmp((uint8_t*)aDST_DecrementScatter_Buffer, (uint8_t*)aDecrementScatter_ExpectedResult_Buffer, SCATTER_BUFFER_SIZE * 4U) != 0U)
   {
     Error_Handler();
   }
@@ -347,7 +347,6 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
-
   if (HAL_PWREx_EnableEpodBooster() != HAL_OK)
   {
     Error_Handler();
@@ -428,7 +427,7 @@ static void MX_GPDMA1_Init(void)
   handle_GPDMA1_Channel10.Init.SrcBurstLength = 1;
   handle_GPDMA1_Channel10.Init.DestBurstLength = 1;
   handle_GPDMA1_Channel10.Init.TransferAllocatedPort = DMA_SRC_ALLOCATED_PORT0|DMA_DEST_ALLOCATED_PORT1;
-  handle_GPDMA1_Channel10.Init.TransferEventMode = DMA_TCEM_BLOCK_TRANSFER;
+  handle_GPDMA1_Channel10.Init.TransferEventMode = DMA_TCEM_REPEATED_BLOCK_TRANSFER;
   handle_GPDMA1_Channel10.Init.Mode = DMA_NORMAL;
   if (HAL_DMA_Init(&handle_GPDMA1_Channel10) != HAL_OK)
   {
@@ -532,6 +531,7 @@ static void DMA_Increment_ScatterOperation(void)
   handle_GPDMA1_Channel10.Init.SrcBurstLength = 1;
   handle_GPDMA1_Channel10.Init.DestBurstLength = 1;
   handle_GPDMA1_Channel10.Init.TransferAllocatedPort = DMA_SRC_ALLOCATED_PORT0|DMA_DEST_ALLOCATED_PORT1;
+  handle_GPDMA1_Channel10.Init.TransferEventMode = DMA_TCEM_REPEATED_BLOCK_TRANSFER;
   handle_GPDMA1_Channel10.Init.Mode = DMA_NORMAL;
   if (HAL_DMA_Init(&handle_GPDMA1_Channel10) != HAL_OK)
   {
@@ -597,6 +597,7 @@ static void DMA_Decrement_GatherOperation(void)
   handle_GPDMA1_Channel10.Init.SrcBurstLength = 1;
   handle_GPDMA1_Channel10.Init.DestBurstLength = 1;
   handle_GPDMA1_Channel10.Init.TransferAllocatedPort = DMA_SRC_ALLOCATED_PORT0|DMA_DEST_ALLOCATED_PORT1;
+  handle_GPDMA1_Channel10.Init.TransferEventMode = DMA_TCEM_REPEATED_BLOCK_TRANSFER;
   handle_GPDMA1_Channel10.Init.Mode = DMA_NORMAL;
   if (HAL_DMA_Init(&handle_GPDMA1_Channel10) != HAL_OK)
   {
@@ -662,6 +663,7 @@ static void DMA_Decrement_ScatterOperation(void)
   handle_GPDMA1_Channel10.Init.SrcBurstLength = 1;
   handle_GPDMA1_Channel10.Init.DestBurstLength = 1;
   handle_GPDMA1_Channel10.Init.TransferAllocatedPort = DMA_SRC_ALLOCATED_PORT0|DMA_DEST_ALLOCATED_PORT1;
+  handle_GPDMA1_Channel10.Init.TransferEventMode = DMA_TCEM_BLOCK_TRANSFER;
   handle_GPDMA1_Channel10.Init.Mode = DMA_NORMAL;
   if (HAL_DMA_Init(&handle_GPDMA1_Channel10) != HAL_OK)
   {
@@ -740,6 +742,7 @@ static uint16_t Buffercmp(uint8_t* pBuffer1, uint8_t* pBuffer2, uint16_t BufferL
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)
@@ -754,8 +757,7 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
-
-#ifdef  USE_FULL_ASSERT
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.

@@ -8,7 +8,7 @@ set rot_provisioning_path=%rot_provisioning_path:"=%
 :: Enable delayed expansion
 setlocal EnableDelayedExpansion
 
-set bootpath=OEMiRoT
+set bootpath=OEMiROT
 
 :: Data updated with the postbuild of OEMiROT-Boot
 set sec1_start=0x0
@@ -66,9 +66,8 @@ set remove_boot_lock=-ob BOOT_LOCK=0
 set wrp_protect=
 :: lock write protection when rdp level >= 1
 if %rdp_lev% GEQ 1 (
-	set wrp_protect=UNLOCK_1A=0 UNLOCK_1B=0 UNLOCK_2A=0 UNLOCK_2B=0
+  set wrp_protect=UNLOCK_1A=0 UNLOCK_1B=0 UNLOCK_2A=0 UNLOCK_2B=0
 )
-
 
 :: =============================================================== Hardening ===============================================================
 set hide_protect_1=HDP1_PEND=%hdp1_end% HDP1EN=0x1
@@ -76,35 +75,39 @@ set hide_protect_2=HDP2_PEND=%hdp2_end% HDP2EN=0x1
 set boot_write_protect=WRP1A_PSTRT=%wrp1a_start% WRP1A_PEND=%wrp1a_end%
 set sec_water_mark=SECWM1_PSTRT=%sec1_start% SECWM1_PEND=%sec1_end% SECWM2_PSTRT=%sec2_start% SECWM2_PEND=%sec2_end%
 set boot_address=-ob SECBOOTADD0=%secbootadd0% NSBOOTADD0=%secbootadd0% NSBOOTADD1=%secbootadd0%
-set boot_lock=BOOT_LOCK=1
+:: lock boot protection when rdp level >= 1
+set boot_lock=
+if %rdp_lev% GEQ 1 (
+  set boot_lock=BOOT_LOCK=1
+)
 
 :: =============================================== Configure Option Bytes ==================================================================
 set "action=Set TZEN = 1"
 echo %action%
 :: Trust zone enabled is mandatory in order to execute OEM-iRoT
-%stm32programmercli% %connect_no_reset% -ob TZEN=1
+call :log_and_run %stm32programmercli% %connect_no_reset% -ob TZEN=1
 IF !errorlevel! NEQ 0 goto :error
 
 set "action=Remove hdp protection"
 echo %action%
-%stm32programmercli% %connect_no_reset% %remove_hdp_protection%
+call :log_and_run %stm32programmercli% %connect_no_reset% %remove_hdp_protection%
 IF !errorlevel! NEQ 0 goto :error
 
 set "action=Remove Protection and erase All"
 echo %action%
-%stm32programmercli% %connect_no_reset% %remove_bank1_protect%
+ call :log_and_run %stm32programmercli% %connect_no_reset% %remove_bank1_protect%
 IF !errorlevel! NEQ 0 goto :error
-%stm32programmercli% %connect_no_reset% %remove_bank2_protect% %erase_all%
+ call :log_and_run %stm32programmercli% %connect_no_reset% %remove_bank2_protect% %erase_all%
 IF !errorlevel! NEQ 0 goto :error
 
 set "action=Remove Boot lock"
 echo %action%
-%stm32programmercli% %connect_no_reset% %remove_boot_lock%
+call :log_and_run %stm32programmercli% %connect_no_reset% %remove_boot_lock%
 IF !errorlevel! NEQ 0 goto :error
 
 set "action=Set boot address @%secbootadd0%"
 echo %action%
-%stm32programmercli% %connect_no_reset% %boot_address%
+call :log_and_run %stm32programmercli% %connect_no_reset% %boot_address%
 IF !errorlevel! NEQ 0 goto :error
 
 :: =============================================== Download images =========================================================================
@@ -113,12 +116,12 @@ echo "Application images programming in download slots"
 IF  "%app_image_number%" == "2" (
 set "action=Write Appli Secure"
 echo %action%
-%stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%s_code_image% %slot0% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%s_code_image% %slot0% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 echo "TZ Appli Secure Written"
 set "action=Write Appli NonSecure"
 echo %action%
-%stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%ns_code_image% %slot1% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%ns_code_image% %slot1% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 echo "TZ Appli NonSecure Written"
 )
@@ -127,7 +130,7 @@ IF  "%app_image_number%" == "1" (
 IF  "%app_full_secure%" == "1" (
 set "action=Write Appli Full Secure"
 echo %action%
-%stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%s_code_image% %slot0% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %appli_dir%\Binary\%s_code_image% %slot0% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 echo "Appli Full Secure Written"
 )
@@ -141,7 +144,7 @@ IF not exist %rot_provisioning_path%\%bootpath%\Binary\%s_data_image% (
 goto :error
 )
 
-%stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\%s_data_image% %slot4% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\%s_data_image% %slot4% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 )
 
@@ -153,19 +156,19 @@ IF not exist %rot_provisioning_path%\%bootpath%\Binary\%ns_data_image% (
 goto :error
 )
 
-%stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\%ns_data_image% %slot5% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\%ns_data_image% %slot5% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 )
 
 set "action=Write Binary Keys"
 echo %action%
-%stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\OEMiRoT_Keys.bin %keyaddress% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %rot_provisioning_path%\%bootpath%\Binary\OEMiRoT_Keys.bin %keyaddress% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 echo "Binary Keys Written"
 
 set "action=Write OEMiROT_Boot"
 echo %action%
-%stm32programmercli% %connect_no_reset% -d %boot_dir%\Binary\OEMiROT_Boot.bin %bootaddress% -v --skipErase
+call :log_and_run %stm32programmercli% %connect_no_reset% -d %boot_dir%\Binary\OEMiROT_Boot.bin %bootaddress% -v --skipErase
 IF !errorlevel! NEQ 0 goto :error
 echo "OEMiROT_Boot Written"
 
@@ -173,19 +176,19 @@ echo "OEMiROT_Boot Written"
 set "action=Configure Option Bytes"
 echo %action%
 echo "Configure Secure option Bytes: Write Protection, Hide Protection"
-%stm32programmercli% %connect% -ob %boot_write_protect% %hide_protect_1% %wrp_protect%
+call :log_and_run  %stm32programmercli% %connect% -ob %boot_write_protect% %hide_protect_1% %wrp_protect%
 IF !errorlevel! NEQ 0 goto :error
 
 :retry_sec_water_mark
 set "action=Do HW reset"
 echo %action%
-%stm32programmercli% %connect_hardware_reset%
+call :log_and_run %stm32programmercli% %connect_hardware_reset%
 IF !errorlevel! NEQ 0 goto :error
 
 set "action=Set sec watermark"
 echo %action%
 echo "Configure Secure option Bytes: sec watermark"
-%stm32programmercli% %connect_no_reset% -ob %sec_water_mark%
+call :log_and_run %stm32programmercli% %connect_no_reset% -ob %sec_water_mark%
 IF !errorlevel! NEQ 0 (
 echo Waiting for 5 seconds...
 timeout /t 5 /nobreak >nul
@@ -193,11 +196,13 @@ timeout /t 5 /nobreak >nul
 goto :retry_sec_water_mark
 )
 
-set "action=Configure Secure option Bytes: boot lock"
-echo %action%
-echo "Configure Secure option Bytes: Write Protection, Hide Protection and boot lock"
-%stm32programmercli% %connect% -ob %boot_lock%
-IF !errorlevel! NEQ 0 goto :error
+if %rdp_lev% GEQ 1 (
+  set "action=Configure Secure option Bytes: boot lock"
+  echo %action%
+  echo "Configure Secure option Bytes: Write Protection, Hide Protection and boot lock"
+  call :log_and_run %stm32programmercli% %connect% -ob %boot_lock%
+  IF !errorlevel! NEQ 0 goto :error
+)
 
 echo Programming success
 IF [%1] NEQ [AUTO] cmd /k
@@ -209,3 +214,13 @@ echo      Programming aborted >CON
 echo.
 IF [%1] NEQ [AUTO] cmd /k
 exit 1
+
+:: Command to log (batch compatible)
+:log_and_run
+:: Usage: call :log_and_run <command>
+echo %*
+:: Log the command as a single string
+echo %* >> %command_log%
+:: Run the command
+call %*
+goto :eof

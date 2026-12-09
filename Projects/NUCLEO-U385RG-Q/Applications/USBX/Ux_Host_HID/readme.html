@@ -164,6 +164,9 @@ HyperTerminal.</li>
 </ul></li>
 </ul></li>
 </ul>
+<p><b>Note</b></p>
+<p>The USB_TYPE_C CONNECTOR in NUCLEO-U385RG-Q is SINK ONLY (Vbus drive not supported), therefore this example can only be used as a reference to show how to enable HID Host functionality. User should ensure to inject 5V on USB Vbus pin to get the example working.</p>
+<p>It is mandatory to ensure that the JP3 USB USER jumper is fitted in order to provide Vbus 5V.</p>
 <h3 id="how-to-use-it"><b>How to use it ?</b></h3>
 <p>In order to make the program work, you must do the following :</p>
 <ul>
@@ -172,10 +175,9 @@ HyperTerminal.</li>
 <li>Run the application</li>
 </ul>
 <h3 id="notes-1"><b>Notes</b></h3>
-<p>The user has to check the list of the COM ports in Device Manager to
-find out the number of the COM ports that have been assigned (by OS) to
-the Stlink VCP.</p>
 <p>The application uses the HSE clock as USB source clock.</p>
+<p>The user has to check the list of the COM ports in Device Manager to find out the number
+of the COM ports that have been assigned (by OS) to the Stlink VCP.</p>
 </section>
 </div>
 </body>

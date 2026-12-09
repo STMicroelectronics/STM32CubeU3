@@ -6,6 +6,7 @@ if [ $# -ge 1 ]; then mode=$1; else mode=MANUAL; fi
 
 # Environment variable for AppliCfg
 SCRIPT=$(readlink -f $0)
+
 projectdir=`dirname $SCRIPT`
 oemirot_config_xml="$projectdir/Config/OEMiRoT_Config.xml"
 
@@ -18,6 +19,8 @@ oem2_password="./Keys/oem2_password.txt"
 # Log files
 ob_flash_log="ob_flash_programming.log"
 provisioning_log="provisioning.log"
+export command_log="command.log"
+
 rm -rf *.log
 
 # Environment variable for path project
@@ -38,6 +41,7 @@ flash_layout="$cube_fw_path/Projects/NUCLEO-U3C5ZI-Q/Applications/ROT/OEMiROT_Bo
 # Initial configuration
 connect_no_reset="-c port=SWD mode=HotPlug"
 connect_reset="-c port=SWD mode=UR"
+connect_hardware_reset="-c port=SWD mode=powerdown -hardRst"
 
 # Check if Python is installed
 if ! python3 --version > /dev/null 2>&1; then
@@ -52,6 +56,13 @@ fi
 
 # Environment variable for AppliCfg
 applicfg="$cube_fw_path/Utilities/PC_Software/ROT_AppliConfig/AppliCfg.py"
+
+# =============================================== log_and_run <command> [args...] ==========================================================
+log_and_run() {
+  echo "$*" >> "$command_log"
+  echo "$*" >> "$provisioning_log"
+  "$@" >> "$provisioning_log"
+}
 
 # Display Boot path
 echo "====="
@@ -209,6 +220,15 @@ clean_oemurot_cfg()
     $python$applicfg setdefine -a comment -n OEMUROT_ENABLE -v 1 $flash_layout
     ret=$?
     if [ $ret != "0" ]; then step_error; fi
+
+    # Clean TFM_OEMiROT configuration
+    $python$applicfg definevalue --name=tfm_enabled  --value=0 --decimal $img_config
+    ret=$?
+    if [ $ret != "0" ]; then step_error; fi
+
+    $python$applicfg setdefine -a comment -n TFM_COMPATIBILITY -v 1 $flash_layout
+    ret=$?
+    if [ $ret != "0" ]; then step_error; fi
 }
 
 # ================================================== Option Bytes and flash programming ===================================================
@@ -227,7 +247,7 @@ oem2_key_provisioning()
     read -r oem2_key < "$oem2_password"
 
     action="Programming oem2 password"
-    "$stm32programmercli" $connect_reset -hardRst -lockRDP2 $oem2_key >> $provisioning_log 2>&1
+    log_and_run "$stm32programmercli" $connect_reset -hardRst -lockRDP2 $oem2_key >> $provisioning_log 2>&1
     if [ $? != 0 ]; then step_error; fi
     echo "   * Provisioning of OEM2 key Done"
     echo
@@ -256,13 +276,15 @@ set_rdp_level()
     action="Setting RDP level $RDP_level"
     current_log_file=$provisioning_log
     echo "   * $action"
-    "$stm32programmercli" $connect_no_reset -ob RDP=$rdp_value >> $provisioning_log 2>&1
+    log_and_run "$stm32programmercli" $connect_no_reset -ob RDP=$rdp_value >> $provisioning_log 2>&1
     echo
     if [ $? -ne 0 ]; then step_error; fi
     if [ "$rdp_value" != "0xAA" ]; then
       echo "   *Please Unplug USB Cable and Plug it again to recover SWD connection"
       echo "        Press any key to continue..."
       if [ "$mode" != "AUTO" ]; then read -p "" -n1 -s; fi
+    else
+      log_and_run "$stm32programmercli" $connect_hardware_reset >> $provisioning_log 2>&1
     fi
 }
 

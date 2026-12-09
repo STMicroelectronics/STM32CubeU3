@@ -874,21 +874,15 @@ System_StatusTypeDef system_regulator_config(System_LowPowerModeScenarioTypeDef 
 
   switch (scenario)
   {
-    /* Check if system regulator is in low power mode Standby */
+    /* Enable BOR ultra-low-power mode for Stop 1/2/3 and Standby modes */
+    case SYSTEM_LOWPOWER_S3:
+    case SYSTEM_LOWPOWER_S4:
+    case SYSTEM_LOWPOWER_S5:
+    case SYSTEM_LOWPOWER_S6:
+    case SYSTEM_LOWPOWER_S7:
+    case SYSTEM_LOWPOWER_S8:
     case SYSTEM_LOWPOWER_S9:
-    {
-      HAL_PWREx_EnableUltraLowPowerMode();
-      break;
-    }
-
-    /* Check if system regulator is in low power mode Standby */
     case SYSTEM_LOWPOWER_S10:
-    {
-      HAL_PWREx_EnableUltraLowPowerMode();
-      break;
-    }
-
-    /* Check if system regulator is in low power mode Standby */
     case SYSTEM_LOWPOWER_S11:
     {
       HAL_PWREx_EnableUltraLowPowerMode();

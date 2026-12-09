@@ -127,9 +127,9 @@ UINT MX_USBX_Device_Init(VOID *memory_ptr)
 
 /**
   * @brief  MX_USBX_Device_Stack_Init
-  *         Intialization of USB Device.
-  *         Initialize the device stack, register of device class stack
-  *         Register of the usb device controller
+  *         Initialization of the USB Device.
+  *         Initialize the device stack, register the device class stack
+  *         register the USB device controller.
   * @param  None
   * @retval ret
   */
@@ -228,20 +228,21 @@ UINT MX_USBX_Device_Stack_Init(void)
   */
 static VOID app_ux_device_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_device_thread_entry */
+  /* USER CODE BEGIN app_ux_device_thread_entry 0*/
   GPIO_PinState level;
 
   /* Initialize the device controller HAL driver */
   MX_USB_PCD_Init();
+  /* USER CODE END app_ux_device_thread_entry 0*/
 
   /* Initialize the Stack USB Device*/
   if (MX_USBX_Device_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
-    Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_DEVICE_STACK_ERROR */
+   Error_Handler();
+   /* USER CODE END MAIN_INITIALIZE_DEVICE_STACK_ERROR */
   }
-
+  /* USER CODE BEGIN app_ux_device_thread_entry 1*/
   /* USB device start deferred until PF12 (USBC_DETECT) indicates attach */
   level = HAL_GPIO_ReadPin(USBC_DETECT_GPIO_Port, USBC_DETECT_Pin);
 
@@ -265,14 +266,15 @@ static VOID app_ux_device_thread_entry(ULONG thread_input)
       USBC_Detect_Process(USB_UNPLUGGED);
     }
   }
-  /* USER CODE END app_ux_device_thread_entry */
+  /* USER CODE END app_ux_device_thread_entry 1*/
 }
 
 /**
   * @brief  MX_USBX_Device_Stack_DeInit
-  *         Unitialization of USB Device.
-  *         uninitialize the device stack, unregister of device class stack
-  *         unregister of the usb device controller
+  *         Uninitialization of the USB Device.
+  *         Uninitialize the device stack, unregister the device class stack
+  *         unregister the USB device controller.
+  * @param  None
   * @retval ret
   */
 UINT MX_USBX_Device_Stack_DeInit(void)
@@ -283,13 +285,12 @@ UINT MX_USBX_Device_Stack_DeInit(void)
   /* USER CODE END MX_USBX_Device_Stack_DeInit_PreTreatment_0 */
 
   /* Unregister USB device controller. */
-
   if (ux_dcd_stm32_uninitialize((ULONG)USB_DRD_FS, (ULONG)&hpcd_USB_DRD_FS) != UX_SUCCESS)
   {
     return UX_ERROR;
   }
 
-/* Unregister hid class. */
+  /* Unregister hid class. */
   if (ux_device_stack_class_unregister(_ux_system_slave_class_hid_name,
                                        ux_device_class_hid_entry) != UX_SUCCESS)
   {

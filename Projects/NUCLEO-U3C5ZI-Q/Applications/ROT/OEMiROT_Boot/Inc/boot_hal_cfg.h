@@ -51,10 +51,10 @@
 #define OEMIROT_TAMPER_ENABLE INTERNAL_TAMPER_ONLY            /*!< TAMPER configuration flag  */
 
 #define OEMIROT_OB_RDP_LEVEL_VALUE OB_RDP_LEVEL_0 /*!< RDP level value here is automatically configured by provisioning script according to user choice */
-#define OEMIROT_OB_BOOT_LOCK 1 /*!< BOOT Lock expected value  */
 
 #if (OEMIROT_OB_RDP_LEVEL_VALUE != OB_RDP_LEVEL_0)
-#define OEMIROT_WRP_LOCK_ENABLE /*!< Write Protection Lock enabled when RDP level not equal to zero */
+#define OEMIROT_OB_BOOT_LOCK      1 /*!< BOOT Lock expected value  */
+#define OEMIROT_WRP_LOCK_ENABLE     /*!< Write Protection Lock enabled when RDP level not equal to zero */
 #endif /* (OEMIROT_OB_RDP_LEVEL_VALUE != OB_RDP_LEVEL_0) */
 
 #ifdef OEMIROT_DEV_MODE

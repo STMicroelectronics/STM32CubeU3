@@ -23,6 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -70,6 +71,7 @@ extern void Error_Handler(void);
  */
 void MX_HSP_Engine_Init(void)
 {
+  hsp_engine_hw_context_t hsp_engine_hw_ctx;
   /* USER CODE BEGIN HSP_Engine_Init_PreTreatment */
 
   /* USER CODE END HSP_Engine_Init_PreTreatment */
@@ -79,7 +81,8 @@ void MX_HSP_Engine_Init(void)
     Error_Handler();
   }
 
-  if (HSP_CORE_Init(&hmw, hmw.hdriver) != HSP_CORE_OK)
+  hsp_engine_hw_ctx.hhsp_driver = hmw.hdriver;
+  if (HSP_CORE_Init(&hmw, &hsp_engine_hw_ctx) != HSP_CORE_OK)
   {
     Error_Handler();
   }

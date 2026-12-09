@@ -130,7 +130,8 @@ int main(void)
 
   /* Disable debug to avoid some buses to stay awake */
   HAL_DBGMCU_DisableDBGStopMode();
-  
+  /*Enable Ultra Low Power mode feature*/
+  HAL_PWREx_EnableUltraLowPowerMode();
   /* Suspend Tick increment */
   HAL_SuspendTick();
 
@@ -141,6 +142,8 @@ int main(void)
 
   /* Resume Tick increment */
   HAL_ResumeTick();
+  /*Disable ULPMEN bit*/
+  HAL_PWREx_DisableUltraLowPowerMode();
   /*##-3- Wait for the end of the transfer ###################################*/
   /*  Before starting a new communication transfer, you must wait the callback call
       to get the transfer complete confirmation or an error detection.
@@ -503,6 +506,7 @@ static uint16_t Buffercmp(uint8_t *pBuffer1, uint8_t *pBuffer2, uint16_t BufferL
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

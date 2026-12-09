@@ -64,6 +64,12 @@ Standalone, USBX Host, USB, HID, Mouse, Keyboard, UART, USART
       - BaudRate = 115200 baud
       - Flow control: None
 
+<b>Note</b>
+
+The USB_TYPE_C CONNECTOR in NUCLEO-U385RG-Q is SINK ONLY (Vbus drive not supported), therefore this example can only be used as a reference to show how to enable HID Host functionality. User should ensure to inject 5V on USB Vbus pin to get the example working.
+
+It is mandatory to ensure that the JP3 USB USER jumper is fitted in order to provide Vbus 5V.
+
 ### <b>How to use it ?</b>
 
 In order to make the program work, you must do the following :
@@ -74,5 +80,7 @@ In order to make the program work, you must do the following :
 
 <b>Note</b>
 
-The user has to check the list of the COM ports in Device Manager to find out the number of the COM ports that have been assigned (by OS) to the Stlink VCP.
 The application uses the HSE clock as USB source clock.
+
+The user has to check the list of the COM ports in Device Manager to find out the number
+of the COM ports that have been assigned (by OS) to the Stlink VCP.

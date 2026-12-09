@@ -29,7 +29,6 @@
 #include "hsp.h"
 
 /* USER CODE BEGIN INCLUDE */
-#include "hsp.h"
 
 /* USER CODE END INCLUDE */
 
@@ -75,10 +74,10 @@ typedef struct {
 
   /* HSP BRAM Resources allocated dynamically */
   /* ... */
-  hsp_filter_state_identifier_t biquad_state_id; 
-  float32_t *p_buff_in;
-  float32_t *p_coef;
-  float32_t *p_buff_out;
+  hsp_filter_state_identifier_t biquad_state_id;  /* BRAM Biquad State Identifier */
+  float32_t *p_buff_in;  /* BRAM Input Buffer */
+  float32_t *p_coef; /* BRAM Biquad Coefficient Buffer */
+  float32_t *p_buff_out;  /* BRAM Output Buffer */
 } hsp_bram_resources_t;
 /* USER CODE END BRAM Dynamic Allocation */
 

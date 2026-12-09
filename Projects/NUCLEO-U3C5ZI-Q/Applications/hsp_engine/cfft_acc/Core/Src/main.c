@@ -91,7 +91,7 @@ int main(void)
   MX_HSP_Engine_Init();
   MX_ICACHE_Init();
   /* USER CODE BEGIN 2 */
-    /* -1- Enable GPIO Clock (to be able to program the configuration registers) */
+  /* -1- Enable GPIO Clock (to be able to program the configuration registers) */
   LED1_GPIO_CLK_ENABLE();
 
   /* -2- Configure IO in output push-pull mode to drive external LEDs */
@@ -102,13 +102,13 @@ int main(void)
   GPIO_InitStruct.Pin = LED1_PIN;
   HAL_GPIO_Init(LED1_GPIO_PORT, &GPIO_InitStruct);
 
-  /* -3- Run HSP FIR function */
+  /* -3- Run HSP CFFT function */
   if (APP_HSP_Engine_RunCFFT() != 0)
   {
     Error_Handler();
   }
 
-  /* Switch on the Green LED for FIR success */
+  /* Switch on the Green LED for HSP processing success */
   HAL_GPIO_WritePin(LED1_GPIO_PORT, LED1_PIN, GPIO_PIN_SET);
 
   /* USER CODE END 2 */
@@ -229,6 +229,7 @@ static void MX_ICACHE_Init(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

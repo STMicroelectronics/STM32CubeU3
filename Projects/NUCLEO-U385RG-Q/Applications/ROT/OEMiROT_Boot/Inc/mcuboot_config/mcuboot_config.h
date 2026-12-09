@@ -58,11 +58,6 @@ extern "C" {
 #define MCUBOOT_ENC_IMAGES           /* Defined: Image encryption enabled. */
                                      /* Undefined: Image encryption disabled. */
 
-#define MCUBOOT_MEASURED_BOOT
-#define MCUBOOT_DATA_SHARING
-#define TFM_PARTITION_FIRMWARE_UPDATE
-#define MAX_BOOT_RECORD_SZ 0x100
-
 /*
  * Cryptographic settings
  */

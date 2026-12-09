@@ -18,6 +18,10 @@ TrustZone, OEMiROT, Boot path, Root Of Trust, Security, MPU
 
 ### <b>Directory contents</b>
 
+  - OEMiROT_Appli/EWARM/startup_stm32u366xx.s                         Startup file in s
+  - OEMiROT_Appli/MDK-ARM/startup_stm32u366xx.s                       Startup file in s
+  - OEMiROT_Appli/STM32CubeIDE/Application/Startup/startup_stm32u366retx.s   Startup file in s
+
   - OEMiROT_Appli/Secure_nsclib/appli_flash_layout.h                  Flash mapping for appli S
   - OEMiROT_Appli/Secure_nsclib/appli_region_defs.h                   RAM and FLASH regions definitions for appli S
 

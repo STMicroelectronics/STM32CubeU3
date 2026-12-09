@@ -71,50 +71,14 @@ void     LED_On(void);
 void     LED_Off(void);
 void     LED_Blinking(uint32_t Period);
 void     LED_Blinking_3s(void);
-void     Configure_PWR(void);
 void     PrepareUSARTToStopMode(void);
 void     EnterSTOP1Mode(void);
 void     PrintInfo(void);
-static void RestoreReferenceRunClock(void);
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
-static void RestoreReferenceRunClock(void)
-{
-  LL_PWR_SetRegulatorSupply(LL_PWR_SMPS_SUPPLY);
-  while (LL_PWR_IsActiveFlag_REGULATOR() == 0U)
-  {
-  }
-
-  LL_PWR_SetRegulVoltageScaling(LL_PWR_REGU_VOLTAGE_SCALE1);
-  while (LL_PWR_GetRegulCurrentVOS() != LL_PWR_REGU_VOLTAGE_SCALE1)
-  {
-  }
-
-  LL_FLASH_SetLatency(LL_FLASH_LATENCY_0);
-  while (LL_FLASH_GetLatency() != LL_FLASH_LATENCY_0)
-  {
-  }
-
-  LL_RCC_MSIS_SetClockSource(LL_RCC_MSIS_CLOCK_SOURCE_RC1);
-  LL_RCC_MSIS_SetClockDivision(LL_RCC_MSIS_CLOCK_SOURCE_RC_DIV_8);
-  LL_RCC_MSI_SetMSIxClockRange();
-  LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_MSIS);
-  while (LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_MSIS)
-  {
-  }
-
-  LL_RCC_SetAHBPrescaler(LL_RCC_HCLK_SYSCLK_DIV_1);
-  LL_RCC_SetAPB1Prescaler(LL_RCC_APB1_HCLK_DIV_1);
-  LL_RCC_SetAPB2Prescaler(LL_RCC_APB2_HCLK_DIV_1);
-  LL_RCC_SetAPB3Prescaler(LL_RCC_APB3_HCLK_DIV_1);
-
-  LL_Init1msTick(3000000U);
-  LL_SetSystemCoreClock(3000000U);
-}
 
 /* USER CODE END 0 */
 
@@ -136,9 +100,13 @@ int main(void)
   /* System interrupt init*/
   NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
 
-  /* USER CODE BEGIN Init */
+  /* Enable PWR clock interface */
+  LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
 
-  Configure_PWR();
+  /* USER CODE BEGIN Init */
+  /* Ensure that MSIS is wake-up system clock */
+  LL_RCC_SetStopWakeupClock(LL_RCC_STOP_WAKEUP_CLK_MSIS);
+
 
   /* USER CODE END Init */
 
@@ -146,8 +114,6 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
-
-  RestoreReferenceRunClock();
 
   /* USER CODE END SysInit */
 
@@ -200,7 +166,10 @@ int main(void)
   */
 void SystemClock_Config(void)
 {
-
+  LL_PWR_SetRegulatorSupply(LL_PWR_SMPS_SUPPLY);
+  while(LL_PWR_IsActiveFlag_REGULATOR()!=1)
+  {
+  }
   /** Configure the main internal regulator output voltage
   */
   LL_PWR_SetRegulVoltageScaling(LL_PWR_REGU_VOLTAGE_SCALE1);
@@ -376,20 +345,6 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 
 /**
-  * @brief  Function to configure and initialize PWR IP.
-  * @param  None
-  * @retval None
-  */
-void Configure_PWR(void)
-{
-  /* Enable Power Clock */
-  LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
-
-  /* Ensure that MSIS is wake-up system clock */
-  LL_RCC_SetStopWakeupClock(LL_RCC_STOP_WAKEUP_CLK_MSIS);
-}
-
-/**
   * @brief  Function to configure USART1 for being ready to enter Stop 1 mode.
   * @param  None
   * @retval None
@@ -452,7 +407,9 @@ void EnterSTOP1Mode(void)
   CLEAR_BIT(DBGMCU->CR, DBGMCU_CR_DBG_STOP);
   LL_PWR_SetPowerMode(LL_PWR_MODE_STOP1);
   LL_LPM_EnableDeepSleep();
+  LL_PWR_EnableUltraLowPowerMode();
   __WFI();
+  LL_PWR_DisableUltraLowPowerMode();
 
   LL_LPM_EnableSleep();
   SysTick->CTRL = systick_ctrl;
@@ -594,6 +551,7 @@ void Error_Callback(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

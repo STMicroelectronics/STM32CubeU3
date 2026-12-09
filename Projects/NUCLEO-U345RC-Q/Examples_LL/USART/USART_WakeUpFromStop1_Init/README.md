@@ -1,5 +1,5 @@
 ## <b>USART_WakeUpFromStop1_Init Example Description</b>
-  
+
 Configuration of GPIO and USART1 peripherals allows characters received on the USART_RX pin to wake up the MCU from Stop 1 low-power mode.
 This example is based on the STM32U3xx USART1 LL API. The peripheral
 initialization uses LL unitary service functions for optimization purposes (performance and size).
@@ -8,6 +8,9 @@ USART1 peripheral is configured in asynchronous mode (115200 bauds, 8 data bit, 
 No HW flow control is used.
 In normal run mode, the system clock is based on MSIS at 3 MHz.
 USART1 uses HSI16 as kernel clock to keep the wakeup capability active in Stop 1 mode.
+
+If BORH or PVD is enabled, monitoring is forced to continuous mode by default.
+ULPMEN is enabled to select discontinuous BOR0 monitoring.
 
 Example execution:
 After startup from reset and system configuration, LED2 is blinking quickly during 3 sec,
@@ -23,7 +26,7 @@ In case of errors, LED2 is slowly blinking (1 sec period).
 
 ### <b>Measured current consumption @3.3V</b>
 
-The following values were measured on the target configuration used for this example:
+The following values were measured on the target configuration with ULPMEN enabled.
 
   - Stop 1 mode current consumption: 229 uA to 232 uA with HSI16 kept available for USART wakeup capability.
   - Normal run mode current consumption: 365 uA to 370 uA with MSIS system clock running at 3 MHz.
@@ -33,7 +36,7 @@ The following values were measured on the target configuration used for this exa
 Connectivity, UART/USART, Asynchronous, RS-232, baud rate, Interrupt, HyperTerminal,
 Receiver, Asynchronous, Low Power, Wake Up
 
-### <b>Directory contents</b> 
+### <b>Directory contents</b>
 
   - USART/USART_WakeUpFromStop1_Init/Inc/stm32u3xx_it.h          Interrupt handlers header file
   - USART/USART_WakeUpFromStop1_Init/Inc/main.h                  Header for main.c module

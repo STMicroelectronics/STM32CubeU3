@@ -116,7 +116,7 @@ void SysTick_Handler(void)
 
 /* USER CODE BEGIN 1 */
 /**
-  * @brief  This function handles external ines 2 to 3 interrupt request.
+  * @brief  This function handles external lines 2 to 3 interrupt request.
   * @param  None
   * @retval None
   */

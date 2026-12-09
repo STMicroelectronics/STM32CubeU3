@@ -105,6 +105,12 @@ Connectivity, USBX Host, ThreadX, USB, HID, Mouse, Keyboard, UART
        - BaudRate = 115200 baud
        - Flow control: None
 
+<b>Note</b>
+
+The USB_TYPE_C CONNECTOR in NUCLEO-U3C5ZI-Q is SINK ONLY (Vbus drive not supported), therefore this example can only be used as a reference to show how to enable HID Host functionality. User should ensure to inject 5V on USB Vbus pin to get the example working.
+
+It is mandatory to ensure that the JP1 USB1 jumper is fitted in order to provide Vbus 5V.
+
 ### <b>How to use it ?</b>
 
 In order to make the program work, you must do the following :
@@ -115,4 +121,5 @@ In order to make the program work, you must do the following :
 
 <b>Note</b>
 
-The user has to check the list of the COM ports in Device Manager to find out the number of the COM ports that have been assigned (by OS) to the Stlink VCP.
+The user has to check the list of the COM ports in Device Manager to find out the number
+of the COM ports that have been assigned (by OS) to the Stlink VCP.

@@ -463,6 +463,7 @@ static int32_t STA350BW_Probe(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

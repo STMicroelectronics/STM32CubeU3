@@ -43,7 +43,7 @@ Also, information regarding the total and available size of the flash media is p
 
 #### <b> Error behaviors</b>
 
-On failure, the red LED starts toggling while the blue LED is switched OFF.
+On failure, the red LED starts toggling while the blue LED is switched off, and a failure message is displayed on the serial port.
 
 #### <b>Assumptions if any</b>
 

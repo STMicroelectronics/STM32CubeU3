@@ -86,12 +86,14 @@ steps:</p>
 <li>Step 2: Images generations</li>
 <li>Step 3: Provisioning</li>
 </ul>
-<p>The provisioning script is relying on ob_flash_programming
-and img_config scripts.</p>
+<p>The provisioning script is relying on ob_flash_programming and img_config scripts.</p>
 <h3 id="notes"><b>Notes</b></h3>
 <p><strong>AppliCfg.py</strong> (located in Utilities/PC_Software/ROT_AppliConfig) is used during provisioning
 process. It is needed to have python and some python packages installed in your
 environment. Refer to Utilities/PC_Software/ROT_AppliConfig/README.md for more details.</p>
+<p><strong>TrustZone deactivation</strong> After having executed this application, the TZEN option bit is set. 
+TZEN option bit must be reset to allow execution of any other non TrustZone application.
+To perform that, refer to AN5347.</p>
 </section>
 </div>
 </body>

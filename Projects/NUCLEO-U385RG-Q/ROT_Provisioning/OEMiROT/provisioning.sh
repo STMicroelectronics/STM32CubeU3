@@ -18,6 +18,8 @@ oem2_password="./Keys/oem2_password.txt"
 # Log files
 ob_flash_log="ob_flash_programming.log"
 provisioning_log="provisioning.log"
+export command_log="command.log"
+
 rm -rf *.log
 
 # Environment variable for path project
@@ -52,6 +54,14 @@ fi
 
 # Environment variable for AppliCfg
 applicfg="$cube_fw_path/Utilities/PC_Software/ROT_AppliConfig/AppliCfg.py"
+
+# ========================================================= Script functions ===============================================================
+# =============================================== log_and_run <command> [args...] ==========================================================
+log_and_run() {
+  echo "$*" >> "$command_log"
+  echo "$*" >> "$provisioning_log"
+  "$@" >> "$provisioning_log"
+}
 
 # Display Boot path
 echo "====="
@@ -227,7 +237,7 @@ oem2_key_provisioning()
     read -r oem2_key < "$oem2_password"
 
     action="Programming oem2 password"
-    "$stm32programmercli" $connect_reset -hardRst -lockRDP2 $oem2_key >> $provisioning_log 2>&1
+    log_and_run "$stm32programmercli" $connect_reset -hardRst -lockRDP2 $oem2_key >> $provisioning_log 2>&1
     if [ $? != 0 ]; then step_error; fi
     echo "   * Provisioning of OEM2 key Done"
     echo
@@ -256,7 +266,7 @@ set_rdp_level()
     action="Setting RDP level $RDP_level"
     current_log_file=$provisioning_log
     echo "   * $action"
-    "$stm32programmercli" $connect_no_reset -ob RDP=$rdp_value >> $provisioning_log 2>&1
+    log_and_run "$stm32programmercli" $connect_no_reset -ob RDP=$rdp_value >> $provisioning_log 2>&1
     echo
     if [ $? -ne 0 ]; then step_error; fi
     if [ "$rdp_value" != "0xAA" ]; then

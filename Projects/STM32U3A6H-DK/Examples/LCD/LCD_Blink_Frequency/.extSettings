@@ -1,0 +1,8 @@
+[ProjectFiles]
+HeaderPath=..\..\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Inc;..\..\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Inc\Legacy;..\..\..\..\..\..\Drivers\CMSIS\Include;..\..\..\..\..\..\Drivers\CMSIS\Device\ST\STM32U3xx\Include;..\..\..\..\..\..\Drivers\BSP\STM32U3A6H-DK
+[Others]
+Define=
+HALModule=LCD;I2C;SPI;I3C;
+[Groups]
+Doc=../README.md;
+Drivers/BSP/STM32U3A6H-DK=../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery_glass_lcd.c;../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery.c;

@@ -532,14 +532,14 @@
               <FilePath>..\..\NonSecure\Src\ns_data.c</FilePath>
             </File>
             <File>
-              <FileName>startup_stm32u3xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\NonSecure\Src\startup_stm32u3xx.c</FilePath>
-            </File>
-            <File>
               <FileName>ymodem.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\NonSecure\Src\ymodem.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_stm32U345xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>..\startup_stm32U345xx.s</FilePath>
             </File>
           </Files>
         </Group>

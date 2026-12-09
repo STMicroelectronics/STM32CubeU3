@@ -347,6 +347,7 @@ static void DAC_Ch1_Config(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

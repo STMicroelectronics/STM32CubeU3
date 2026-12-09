@@ -532,11 +532,6 @@
               <FilePath>../Src/main.c</FilePath>
             </File>
             <File>
-              <FileName>startup_stm32u3xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Src/startup_stm32u3xx.c</FilePath>
-            </File>
-            <File>
               <FileName>stm32u3xx_hal_msp.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Src/stm32u3xx_hal_msp.c</FilePath>
@@ -555,6 +550,11 @@
               <FileName>s_data.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Src/s_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>startup_stm32U345xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\startup_stm32U345xx.s</FilePath>
             </File>
           </Files>
         </Group>

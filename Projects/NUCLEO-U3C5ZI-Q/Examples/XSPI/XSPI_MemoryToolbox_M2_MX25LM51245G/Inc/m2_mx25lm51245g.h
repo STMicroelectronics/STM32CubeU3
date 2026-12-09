@@ -105,7 +105,7 @@ extern "C" {
 /* Page Size */
 #define M2_MX25LM51245G_PAGE_SIZE                          256U
 /* Macro for retrieving xSPI peripheral frequency */
-#define M2_MX25LM51245G_PERIPH_CLOCK_VALUE                 HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_OCTOSPI1);
+#define M2_MX25LM51245G_PERIPH_CLOCK_VALUE                 HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_OCTOSPI);
 
 
 /* Define used to configure memory registers (operations performed in 1-Line, before switching to Octal mode) */

@@ -56,7 +56,7 @@ STM32 board's LEDs can be used to monitor the transfer status:
     to have correct HAL operation.
 
 #### <b>Current Consumption(SMPS Enabled(@3.3V))</b>
-- Current Consumption during Stop 1 mode - 53.9 uA
+- Current Consumption during Stop 1 mode - 46.9 uA
 - Current Consumption during run mode - 760.8 uA
 
 ### <b>Keywords</b>

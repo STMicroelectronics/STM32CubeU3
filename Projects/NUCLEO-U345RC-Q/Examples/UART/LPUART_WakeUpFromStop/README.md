@@ -26,11 +26,15 @@ software obtained with BOARD_IN_STOP_MODE disabled.
 At the beginning of the main program the HAL_Init() function is called to reset
 all the peripherals, initialize the Flash interface and the systick.
 
-Then the SystemClock_Config() function is used to configure the system 
+Then the SystemClock_Config() function is used to configure the system
 (SYSCLK) to run with HSI as source clock.
 Additionally, MSIK is enabled as kernel clock source for LPUART1 (about 6 MHz)
 to demonstrate LPUART wake-up capabilities. Each time board 1
 is awoken, the system clock (SYSCLK) is restored.
+
+ULPMEN is enabled for this STM32U345RC-Q Stop 2 example,
+That guidance states ULPMEN enables discontinuous BOR0 monitoring in Stop 2.
+If BORH or PVD is enabled, monitoring is forced to continuous mode.
 
 The LPUART is configured as follows:
 
@@ -47,18 +51,18 @@ This example can not be used in DEBUG mode due to the fact that the
 
 #### <b>Current Consumption(SMPS Enabled(@3.3V))</b>
 1. Board1 with Stop 2 mode (@3.3V)
-- Current Consumption during Stop 2 mode ~26 - 27 µA (with LPUART1 wake-up enabled and MSIK as LPUART kernel clock)
-- Current Consumption during run mode 484.8 µA
+- Current Consumption during Stop 2 mode ~19-21 ÂµA (with LPUART1 wake-up enabled and MSIK as LPUART kernel clock)
+- Current Consumption during run mode 469.8 ÂµA
 
 2. Board2 (@3.3V)
-- Current consumption during run mode 499.8 µA
+- Current consumption during run mode 499.8 ÂµA
 
 #### <b>Notes</b>
-  
+
   1.  This example can not be used in DEBUG mode due to the fact that the
       Cortex-M33 core is no longer clocked during low power mode and so
-      debugging features are not available.    
-  
+      debugging features are not available.
+
   2.  Care must be taken when using HAL_Delay(), this function provides accurate
       delay (in milliseconds) based on variable incremented in SysTick ISR.
       This implies that if HAL_Delay() is called from a peripheral ISR process,

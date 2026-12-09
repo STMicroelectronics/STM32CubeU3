@@ -75,7 +75,7 @@ uint32_t MX_HSP_SEQ_Record_PL_FIR_FFT(hsp_engine_context_t *hmw)
   mw_status = HSP_SEQ_CmplxMag_f32(hmw, p_bram_rsrc->p_results, p_bram_rsrc->p_results, HSP_BRAM_RSRC_SAMPLES_NBR, HSP_SEQ_IOTYPE_DEFAULT);
   if (mw_status != HSP_CORE_OK) error++;
 
-  mw_status = HSP_SEQ_SetTrgo(hmw, HSP_TRGO_0);
+  mw_status = HSP_SEQ_SetTrgo(hmw, HSP_SEQ_TRGO_0);
   if (mw_status != HSP_CORE_OK) error++;
 
   mw_status = HSP_SEQ_StopRecordPL(hmw);

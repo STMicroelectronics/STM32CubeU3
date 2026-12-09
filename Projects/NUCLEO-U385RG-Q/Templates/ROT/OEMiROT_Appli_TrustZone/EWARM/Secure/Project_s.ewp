@@ -1070,7 +1070,7 @@
         <group>
             <name>EWARM</name>
             <file>
-                <name>$PROJ_DIR$\..\..\Secure\Src\startup_stm32u3xx.c</name>
+                <name>$PROJ_DIR$\..\startup_stm32u385xx.s</name>
             </file>
         </group>
         <group>

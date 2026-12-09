@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Release Notes for STM32U3A6H_DK BSP Drivers</title>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="_htmresc/mini-st_2020.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <link rel="icon" type="image/x-icon" href="_htmresc/favicon.png" />
+</head>
+<body>
+<div class="row">
+<div class="col-sm-12 col-lg-4">
+<center>
+<h1 id="release-notes-for-stm32u3a6h_dk-bsp-drivers">Release Notes for <mark>STM32U3A6H_DK BSP Drivers</mark></h1>
+<p>Copyright © 2026 STMicroelectronics<br />
+</p>
+<a href="https://www.st.com" class="logo"><img src="_htmresc/st_logo_2020.png" alt="ST logo" /></a>
+</center>
+<h1 id="purpose">Purpose</h1>
+<p>The BSP (Board Specific Package) drivers are parts of the STM32Cube package based on the HAL drivers and provide a set of high level APIs relative to the hardware components and features in the evaluation boards, discovery kits and nucleo boards coming with the STM32Cube package for a given STM32 series.</p>
+<p>The BSP drivers allow a quick access to the boards’ services using high level APIs and without any specific configuration as the link with the HAL and the external components is done in intrinsic within the drivers.</p>
+<p>From project settings points of view, user has only to add the necessary driver’s files in the workspace and call the needed functions from examples. However some low level configuration functions are weak and can be overridden by the applications if user wants to change some BSP drivers default behavior.</p>
+</div>
+<div class="col-sm-12 col-lg-8">
+<h1 id="update-history">Update History</h1>
+<div class="collapse">
+<input type="checkbox" id="collapse-section1" checked aria-hidden="true"> <label for="collapse-section1" aria-hidden="true"><strong>V1.0.0 / 28-October-2026</strong></label>
+<div>
+<h2 id="official-release">Official Release</h2>
+<ul>
+<li>Official Release V1.0.0 of STM32CubeU3 Discovery BSP Drivers supporting STM32U396xx/STM32U3A6xx devices</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Release of board drivers for <strong>DK-U3A6ZH board</strong>
+<ul>
+<li>in line with STM32Cube BSP drivers development guidelines (UM2298 - revision 2)</li>
+</ul></li>
+<li>BSP files have been validated on MB2433-U3A6H</li>
+<li>BSP driver provides APIs to access components/features present on Discovery board
+<ul>
+<li>Segment LCD: GH08172</li>
+<li>TFT LCD: ST77916</li>
+<li>Joystick: MT-008A</li>
+<li>MEMs microphone: CMM-4030DT-261075L-TR</li>
+<li>3-axis digital accelerometer and a 3-axis digital gyroscope: LSM6DSV16X</li>
+<li>Serial Flash memory: ISSI IS25LX512M</li>
+<li>TOF sensor driver: VL53L8CX</li>
+<li>Humidity and Temperature sensor driver: SHT40</li>
+</ul></li>
+</ul>
+<h2 id="known-limitations">Known Limitations</h2>
+<ul>
+<li>None</li>
+</ul>
+<h2 id="dependencies">Dependencies</h2>
+<ul>
+<li>None</li>
+</ul>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>None</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<footer class="sticky">
+For complete documentation on <mark>STM32 Microcontrollers</mark> , visit: <span style="font-color: blue;"><a href="http://www.st.com/STM32">www.st.com</a></span>
+</footer>
+</body>
+</html>

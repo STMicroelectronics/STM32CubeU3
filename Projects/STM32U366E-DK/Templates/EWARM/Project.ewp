@@ -15,6 +15,10 @@
                 <wantNonLocal>1</wantNonLocal>
                 <debug>1</debug>
                 <option>
+                    <name>BuildFilesPath</name>
+                    <state>STM32U366E-DK_Templates_HAL\</state>
+                </option>
+                <option>
                     <name>BrowseInfoPath</name>
                     <state>STM32U366E-DK_Templates_HAL\BrowseInfo</state>
                 </option>
@@ -36,11 +40,11 @@
                 </option>
                 <option>
                     <name>Input description</name>
-                    <state>Automatic choice of formatter, without multibyte support.</state>
+                    <state>Full formatting, without multibyte support.</state>
                 </option>
                 <option>
                     <name>Output description</name>
-                    <state>Automatic choice of formatter, without multibyte support.</state>
+                    <state>Full formatting, without multibyte support.</state>
                 </option>
                 <option>
                     <name>GOutputBinary</name>
@@ -62,7 +66,7 @@
                 </option>
                 <option>
                     <name>RTDescription</name>
-                    <state>A complete configuration of the C/C++14 runtime library. Full locale interface, C locale, file descriptor support, multibytes in printf and scanf, and hex floats in strtod.</state>
+                    <state>Use the full configuration of the C/C++ runtime library. Full locale interface, C locale, file descriptor support, multibytes in printf and scanf, and hex floats in strtod.</state>
                 </option>
                 <option>
                     <name>OGProductVersion</name>
@@ -339,7 +343,7 @@
                     <state>$PROJ_DIR$/../../../../Drivers/CMSIS/Device/ST/STM32U3xx/Include</state>
                     <state>$PROJ_DIR$/../../../../Drivers/CMSIS/Include</state>
                     <state>$PROJ_DIR$/../../../../Drivers/BSP/STM32U366E-DK</state>
-                    <state>$PROJ_DIR$/../../../../Drivers/BSP/STM32U366E-DK/sht40</state>
+                    <state>$PROJ_DIR$/../../../../Drivers/BSP/Components/sht40</state>
                 </option>
                 <option>
                     <name>CCStdIncCheck</name>
@@ -1088,15 +1092,15 @@
             <name>BSP</name>
             <group>
                 <name>Components</name>
+                <file>
+                    <name>$PROJ_DIR$\..\..\..\..\Drivers\BSP\Components\sht40\sht40.c</name>
+                </file>
+                <file>
+                    <name>$PROJ_DIR$\..\..\..\..\Drivers\BSP\Components\sht40\sht40_reg.c</name>
+                </file>
             </group>
             <group>
                 <name>STM32U366E-DK</name>
-                <file>
-                    <name>$PROJ_DIR$\..\..\..\..\Drivers\BSP\STM32U366E-DK\sht40\sht40.c</name>
-                </file>
-                <file>
-                    <name>$PROJ_DIR$\..\..\..\..\Drivers\BSP\STM32U366E-DK\sht40\sht40_reg.c</name>
-                </file>
                 <file>
                     <name>$PROJ_DIR$\..\..\..\..\Drivers\BSP\STM32U366E-DK\stm32u366e_discovery.c</name>
                 </file>
@@ -1151,6 +1155,9 @@
             </file>
             <file>
                 <name>$PROJ_DIR$\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Src\stm32u3xx_hal_i2c_ex.c</name>
+            </file>
+            <file>
+                <name>$PROJ_DIR$\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Src\stm32u3xx_hal_icache.c</name>
             </file>
             <file>
                 <name>$PROJ_DIR$\..\..\..\..\Drivers\STM32U3xx_HAL_Driver\Src\stm32u3xx_hal_lcd.c</name>

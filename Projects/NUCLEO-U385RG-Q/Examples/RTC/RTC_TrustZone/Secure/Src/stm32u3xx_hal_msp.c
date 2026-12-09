@@ -76,10 +76,6 @@ void HAL_MspInit(void)
   HAL_NVIC_SetPriority(GTZC_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(GTZC_IRQn);
 
-    /** PWR Non-Privilege/Secure Items Configurations
-    */
-  HAL_PWR_ConfigAttributes(PWR_WKUP10, PWR_SEC_NPRIV);
-
   /* USER CODE BEGIN MspInit 1 */
 
   /* USER CODE END MspInit 1 */

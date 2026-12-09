@@ -61,6 +61,9 @@ to have correct HAL operation.</p>
 <p>TrustZone, OEMiROT, Boot path, Root Of Trust, MPU</p>
 <h3 id="directory-contents"><b>Directory contents</b></h3>
 <ul>
+<li>OEMiROT_Appli_TrustZone/EWARM/startup_stm32u3c5xx.s           STM32U3xx startup file</li>
+<li>OEMiROT_Appli_TrustZone/MDK-ARM/startup_stm32u3c5xx.s         STM32U3xx startup file</li>
+
 <li>OEMiROT_Appli_TrustZone/Secure/Inc/main.h                     Header file for main.c</li>
 <li>OEMiROT_Appli_TrustZone/Secure/Inc/partition_stm32u385xx.h    STM32U3xx Device System Configuration file</li>
 <li>OEMiROT_Appli_TrustZone/Secure/Inc/stm32u3xx_hal_conf.h       HAL configuration file</li>
@@ -72,7 +75,6 @@ to have correct HAL operation.</p>
 <li>OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_hal_msp.c        Secure HAL MSP file</li>
 <li>OEMiROT_Appli_TrustZone/Secure/Src/stm32u3xx_it.c             Secure Interrupt handlers</li>
 <li>OEMiROT_Appli_TrustZone/Secure/Src/system_stm32u3xx_s.c       Secure STM32U3xx system clock configuration file</li>
-<li>OEMiROT_Appli_TrustZone/Secure/Src/startup_stm32u3xx.c        Secure STM32U3xx startup file</li>
 <li>OEMiROT_Appli_TrustZone/Secure_nsclib/secure_nsc.h            Header file for nonsecure callable functions</li>
 <li>OEMiROT_Appli_TrustZone/NonSecure/Inc/main.h                  Header file for main.c</li>
 <li>OEMiROT_Appli_TrustZone/NonSecure/Inc/stm32u3xx_hal_conf.h    HAL configuration file</li>
@@ -83,7 +85,6 @@ to have correct HAL operation.</p>
 <li>OEMiROT_Appli_TrustZone/NonSecure/Src/stm32u3xx_hal_msp.c     Non secure HAL MSP file</li>
 <li>OEMiROT_Appli_TrustZone/NonSecure/Src/stm32u3xx_it.c          Non secure Interrupt handlers</li>
 <li>OEMiROT_Appli_TrustZone/NonSecure/Src/system_stm32u3xx_ns.c   Non secure System init file</li>
-<li>OEMiROT_Appli_TrustZone/NonSecure/Src/startup_stm32u3xx.c     Non Secure ST32U3xx Startup file</li>
 <li>OEMiROT_Appli_TrustZone/Binary                                Application firmware image (application binary + MCUBoot header and metadata)</li>
 </ul>
 <h3 id="hardware-and-software-environment"><b>Hardware and Software environment</b></h3>

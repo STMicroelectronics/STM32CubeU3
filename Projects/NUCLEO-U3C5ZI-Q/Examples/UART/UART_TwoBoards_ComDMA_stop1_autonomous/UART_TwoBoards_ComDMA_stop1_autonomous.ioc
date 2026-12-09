@@ -201,5 +201,5 @@ VP_PWR_VS_SECSignals.Signal=PWR_VS_SECSignals
 VP_SYS_VS_Systick.Mode=SysTick
 VP_SYS_VS_Systick.Signal=SYS_VS_Systick
 board=custom
-ProjectManager.Example=UART_TwoBoards_ComDMA_stop1_autonomus
+ProjectManager.Example=UART_TwoBoards_ComDMA_stop1_autonomous
 ProjectManager.ExampleSource=CubeFw

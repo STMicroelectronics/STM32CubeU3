@@ -10,9 +10,9 @@ The main entry function tx_application_define() is then called by ThreadX during
 are initialized.
 The application creates 3 threads with different priorities :
 
-  - app_ux_device_thread_entry       (Priority : 10; Preemption threshold : 10) used to initialize USB DRD HAL HCD driver and start the Host.
+  - app_ux_host_thread_entry         (Priority : 10; Preemption threshold : 10) used to initialize USB DRD HAL HCD driver and start the Host.
   - cdc_acm_send_app_thread_entry    (Priority : 30; Preemption threshold : 30) used to send data from host to device.
-  - cdc_acm_recieve_app_thread_entry (Priority : 30; Preemption threshold : 30) used to receive data from the device.
+  - cdc_acm_receive_app_thread_entry (Priority : 30; Preemption threshold : 30) used to receive data from the device.
 
 #### <b> Expected success behavior</b>
 
@@ -90,6 +90,7 @@ Connectivity, USBX Host, ThreadX, USB, CDC_ACM, UART, USART,
 
 -  NUCLEO-U3C5ZI-Q Set-up
     - Plug the USB CDC_ACM device into the  NUCLEO-U3C5ZI board through 'Type C to A-Female' cable to the connector.
+      - CN13 : to use USB Full Speed DRD IP
     - Connect ST-Link cable to the PC USB port to display data on the HyperTerminal.
 
     A virtual COM port will then appear in the HyperTerminal:
@@ -110,6 +111,12 @@ Connectivity, USBX Host, ThreadX, USB, CDC_ACM, UART, USART,
 
      - To send data from the USB CDC_ACM Host use the user push-button and data will be received
      and displayed in the hyperterminal connected to the CDC ACM Device.
+
+<b>Note</b>
+
+The USB_TYPE_C CONNECTOR in NUCLEO-U3C5ZI-Q is SINK ONLY (Vbus drive not supported), therefore this example can only be used as a reference to show how to enable CDC Host functionality. User should ensure to inject 5V on USB Vbus pin to get the example working.
+
+It is mandatory to ensure that the JP1 USB1 jumper is fitted in order to provide Vbus 5V.
 
 ### <b>How to use it ?</b>
 

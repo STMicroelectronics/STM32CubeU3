@@ -1083,7 +1083,7 @@
                 <name>$PROJ_DIR$\..\..\Secure\Src\secure_nsc.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\..\..\Secure\Src\startup_stm32u3xx.c</name>
+                <name>$PROJ_DIR$\..\startup_stm32u366xx.s</name>
             </file>
             <file>
                 <name>$PROJ_DIR$\..\..\Secure\Src\stm32u3xx_hal_msp.c</name>

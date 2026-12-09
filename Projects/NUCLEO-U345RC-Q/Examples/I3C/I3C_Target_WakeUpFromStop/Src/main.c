@@ -144,12 +144,17 @@ int main(void)
     /* Error_Handler() function is called when error occurs. */
     Error_Handler();
   }
+  /*Enable Ultra Low Power mode feature*/
+  HAL_PWREx_EnableUltraLowPowerMode();
 
   /** Request to enter STOP mode:
   *  - Following procedure describe in STM32U3xx Reference Manual
   *  - See PWR part, section Low-power modes, STOP mode
   */
   HAL_PWR_EnterSTOPMode(PWR_LOWPOWERMODE_STOP3, PWR_STOPENTRY_WFE_NO_EVT_CLEAR);
+
+  /*Disable ULPMEN bit*/
+  HAL_PWREx_DisableUltraLowPowerMode();
 
   /*##- Wait for the end of the transfer #################################*/
   /*  Before starting a new communication transfer, you need to check the current
@@ -480,6 +485,7 @@ static uint16_t Buffercmp(uint8_t *pBuffer1, uint8_t *pBuffer2, uint16_t BufferL
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

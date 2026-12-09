@@ -1,9 +1,9 @@
 #!/bin/bash
 #=================================================================================================
-# Managing HOST OS diversity : begin 
+# Managing HOST OS diversity : begin
 #=================================================================================================
 OS=$(uname)
-
+#
 echo ${OS} | grep -i -e windows -e mingw >/dev/null
 if [ $? == 0 ]; then
   echo "=================================="
@@ -18,7 +18,7 @@ if [ $? == 0 ]; then
   # Return OK if no error detected during .bat script
   exit 0
 fi
-
+#
 if [ "$OS" == "Linux" ]; then
   echo "HOST OS : Linux detected"
 elif [ "$OS" == "Darwin" ]; then
@@ -27,17 +27,17 @@ else
   echo "!!!HOST OS not supported : >$OS<!!!"
   exit 1
 fi
-
+#
 #=================================================================================================
-# Managing HOST OS diversity : end 
+# Managing HOST OS diversity : end
 #=================================================================================================
 echo "=================================="
 echo ">>> Running $0 $@"
 echo ""
-
+#
 # arg1 is the config type (Debug, Release)
 config=$1
-
+#
 # Getting the Trusted Package Creator CLI path
 SCRIPT=$(readlink -f $0)
 project_dir=`dirname $SCRIPT`
@@ -53,6 +53,11 @@ if [ "$oemurot_enabled" == "1" ]; then
   bootpath=OEMiRoT_OEMuRoT
 
   source "$provisioningdir/OEMiRoT_OEMuRoT/img_config.sh"
+elif [ "$tfm_enabled" == "1" ]; then
+  project=OEMiROT
+  bootpath=OEMiRoT_TFM
+
+  source "$provisioningdir/OEMiRoT_TFM/img_config.sh"
 else
   project=OEMiROT
   bootpath=OEMiROT
@@ -87,17 +92,21 @@ ns_data_init_xml="$provisioningdir/$bootpath/Images/${project}_NS_Data_Init_Imag
 if [ "$oemurot_enabled" == "1" ]; then
   oemurot_code_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Code_Image.xml"
   oemurot_code_init_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Code_Init_Image.xml"
+  oemurot_data_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Data_Image.xml"
+  oemurot_data_init_xml="$provisioningdir/OEMiRoT_OEMuRoT/Images/OEMiROT_Data_Init_Image.xml"
 fi
 
 #=================================================================================================
-# Variables for image xml configuration(ROT_Provisioning\%bootpath%\Images)
-# relative path from ROT_Provisioning\%bootpath%\Images directory to retrieve binary files
+# Variables for image xml configuration(ROT_Provisioning\bootpath\Images)
+# relative path from ROT_Provisioning\bootpath\Images directory to retrieve binary files
 #=================================================================================================
 auth_s_xml_field="Authentication secure key"
 auth_ns_xml_field="Authentication non secure key"
 scratch_sector_number_xml_field="Number of scratch sectors"
 
-# Check if Python is installed
+#=================================================================================================
+# Check if Python V3 is installed
+#-------------------------------------------------------------------------------------------------
 if ! python3 --version > /dev/null 2>&1; then
   if ! python --version > /dev/null 2>&1; then
     echo "Python installation missing. Refer to Utilities/PC_Software/ROT_AppliConfig/README.md"
@@ -107,10 +116,7 @@ if ! python3 --version > /dev/null 2>&1; then
 else
   python="python3 "
 fi
-
-# Environment variable for AppliCfg
-applicfg="$cube_fw_path/Utilities/PC_Software/ROT_AppliConfig/AppliCfg.py"
-
+#=================================================================================================
 # Function to run commands and check for errors
 error()
 {
@@ -122,7 +128,9 @@ error()
     exit 1
 }
 
-# postbuild
+# Environment variable for AppliCfg
+applicfg="$cube_fw_path/Utilities/PC_Software/ROT_AppliConfig/AppliCfg.py"
+
 # =============================================================== Generate OEMuROT image ================================================================
 if [ "$oemurot_enabled" == "1" ]; then
   echo ""
@@ -136,7 +144,7 @@ if [ "$oemurot_enabled" == "1" ]; then
   if [ $? != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %img_config% ============================================================
+# ============================================================ Update img_config ============================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b first_boot_stage -m RE_OEMIROT_FIRST_BOOT_STAGE --decimal --vb $img_config >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -161,12 +169,12 @@ source $img_config
 
 if [ "$first_boot_stage" == "1" ]; then
 echo "OEMiROT_Boot is generated for OEMIROT_FIRST_BOOT_STAGE. Do not change any scripts!"
-echo "copying ../Binary/OEMiROT_Boot.bin in %provisioningdir%/OEMiRoT_OEMuRoT/Binary/"
+echo "copying ../Binary/OEMiROT_Boot.bin in provisioningdir/OEMiRoT_OEMuRoT/Binary/"
 cp ../Binary/OEMiROT_Boot.bin $provisioningdir/OEMiRoT_OEMuRoT/Binary
 exit 0
 fi
 
-# ============================================================ Update %regression% =====================================================================
+# ============================================================ Update regression =====================================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b secbootadd0 -m  RE_BL2_BOOT_ADDRESS  -d 0x80 $regression --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -175,7 +183,7 @@ $python$applicfg flash --layout $preprocess_bl2_file -b flashsectnbr -m  RE_FLAS
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %ob_flash_programming% ============================================================
+# ============================================================ Update ob_flash_programming ============================================================
 $python$applicfg flash --layout $preprocess_bl2_file -b keyaddress -m  RE_BL2_PERSO_ADDRESS $ob_flash_programming --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -270,22 +278,24 @@ $python$applicfg flash --layout $preprocess_bl2_file -b hdp2_end -m RE_BL2_HDP_E
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %postbuild_appli% ============================================================
-if [ "$app_full_secure" == "0" ]; then
-  $python$applicfg flash --layout $preprocess_bl2_file -b image_s_size -m  RE_IMAGE_FLASH_SECURE_IMAGE_SIZE $postbuild_appli --vb >> $current_log_file 2>&1
-  ret=$?
-  if [ $ret != 0 ]; then error; fi
+# ============================================================ Update postbuild_appli ============================================================
+if [ "$tfm_enabled" == "0" ]; then
+  if [ "$app_full_secure" == "0" ]; then
+    $python$applicfg flash --layout $preprocess_bl2_file -b image_s_size -m  RE_IMAGE_FLASH_SECURE_IMAGE_SIZE $postbuild_appli --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg flash --layout $preprocess_bl2_file -b image_ns_size -m  RE_IMAGE_FLASH_NON_SECURE_IMAGE_SIZE $postbuild_appli --vb >> $current_log_file 2>&1
-  ret=$?
-  if [ $ret != 0 ]; then error; fi
+    $python$applicfg flash --layout $preprocess_bl2_file -b image_ns_size -m  RE_IMAGE_FLASH_NON_SECURE_IMAGE_SIZE $postbuild_appli --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg flash --layout $preprocess_bl2_file -b app_image_number -m  RE_APP_IMAGE_NUMBER --decimal $postbuild_appli --vb >> $current_log_file 2>&1
-  ret=$?
-  if [ $ret != 0 ]; then error; fi
+    $python$applicfg flash --layout $preprocess_bl2_file -b app_image_number -m  RE_APP_IMAGE_NUMBER --decimal $postbuild_appli --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
+  fi
 fi
 
-# ============================================================ Update %ns_code_xml% ============================================================
+# ============================================================ Update ns_code_xml ============================================================
 if [ "$app_full_secure" == "0" ]; then
   $python$applicfg xmlname --layout $preprocess_bl2_file -m RE_APP_IMAGE_NUMBER -n "$auth_ns_xml_field" -sn "$auth_s_xml_field" -v 1 -c k $ns_code_xml --vb >> $current_log_file 2>&1
   ret=$?
@@ -312,7 +322,7 @@ if [ "$app_full_secure" == "0" ]; then
   if [ $ret != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %s_code_xml% ============================================================
+# ============================================================ Update s_code_xml ============================================================
 $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_IMAGE_SIZE -c S $s_code_xml --vb >> $current_log_file 2>&1
 ret=$?
 if [ $ret != 0 ]; then error; fi
@@ -333,181 +343,221 @@ $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_I
 ret=$?
 if [ $ret != 0 ]; then error; fi
 
-# ============================================================ Update %ns_data_xml% ============================================================
-if [ "$app_full_secure" == "0" ]; then
-  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -c S $ns_data_xml --vb >> $current_log_file 2>&1
+# ============================================================ Update ns_data_xml ============================================================
+if [ "$tfm_enabled" == "0" ]; then
+  if [ "$app_full_secure" == "0" ]; then
+    $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -c S $ns_data_xml --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
+
+    $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
+
+    $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then  error; fi
+
+    $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_PRIMARY_ONLY -n "Slot Option" -t Data -c --primary-only -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then  error; fi
+
+    $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -c S $ns_data_init_xml --vb >> $current_log_file 2>&1
+    ret=$?
+    if [ $ret != 0 ]; then error; fi
+  fi
+fi
+
+# ============================================================ Update s_data_xml ============================================================
+if [ "$tfm_enabled" == "0" ]; then
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -c S $s_data_xml --vb >> $current_log_file 2>&1
   ret=$?
   if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
   ret=$?
   if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
   ret=$?
-  if [ $ret != 0 ]; then  error; fi
+  if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_PRIMARY_ONLY -n "Slot Option" -t Data -c --primary-only -h 1 -d "" $ns_data_xml --vb >> $current_log_file 2>&1
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_PRIMARY_ONLY -n "Slot Option" -t Data -c --primary-only -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
   ret=$?
-  if [ $ret != 0 ]; then  error; fi
+  if [ $ret != 0 ]; then error; fi
 
-  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -c S $ns_data_init_xml --vb >> $current_log_file 2>&1
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -c S $s_data_init_xml --vb >> $current_log_file 2>&1
   ret=$?
   if [ $ret != 0 ]; then error; fi
 fi
 
-# ============================================================ Update %s_data_xml% ============================================================
-$python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -c S $s_data_xml --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_PRIMARY_ONLY -n "Slot Option" -t Data -c --primary-only -h 1 -d "" $s_data_xml --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg xmlval --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -c S $s_data_init_xml --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-# ============================================================ Update %appli_flash_layout% ============================================================
-$python$applicfg setdefine --layout $preprocess_bl2_file -m RE_OVER_WRITE -n MCUBOOT_OVERWRITE_ONLY -v 1 $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_APP_IMAGE_NUMBER -n MCUBOOT_APP_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_S_DATA_IMAGE_NUMBER -n MCUBOOT_S_DATA_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_NS_DATA_IMAGE_NUMBER -n MCUBOOT_NS_DATA_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_0_OFFSET -n FLASH_AREA_0_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_0_SIZE -n FLASH_AREA_0_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_1_OFFSET -n FLASH_AREA_1_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_1_SIZE -n FLASH_AREA_1_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_2_OFFSET -n FLASH_AREA_2_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_2_SIZE -n FLASH_AREA_2_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_3_OFFSET -n FLASH_AREA_3_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_3_SIZE -n FLASH_AREA_3_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_4_OFFSET -n FLASH_AREA_4_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_4_SIZE -n FLASH_AREA_4_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_5_OFFSET -n FLASH_AREA_5_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_5_SIZE -n FLASH_AREA_5_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_6_OFFSET -n FLASH_AREA_6_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_6_SIZE -n FLASH_AREA_6_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_7_OFFSET -n FLASH_AREA_7_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_7_SIZE -n FLASH_AREA_7_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_S_NS_PARTITION_SIZE -n FLASH_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_NON_SECURE_IMAGE_SIZE -n FLASH_NS_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_IMAGE_SIZE -n FLASH_S_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -n FLASH_S_DATA_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -n FLASH_NS_DATA_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_FLASH_B_SIZE -n FLASH_B_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_0_OFFSET -n OEMIROT_AREA_0_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_0_SIZE -n OEMIROT_AREA_0_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_2_OFFSET -n OEMIROT_AREA_2_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
-$python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_2_SIZE -n OEMIROT_AREA_2_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
-ret=$?
-if [ $ret != 0 ]; then error; fi
-
+# ========================================================== Update oemirot_data_xml ================================================================
 if [ "$oemurot_enabled" == "1" ]; then
-  $python$applicfg setdefine -a uncomment -n OEMUROT_ENABLE -v 1 $appli_flash_layout
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_SIZE -c S $oemurot_data_xml --vb >> $current_log_file 2>&1
   ret=$?
   if [ $ret != 0 ]; then error; fi
-else
-  $python$applicfg setdefine -a comment -n OEMUROT_ENABLE -v 1 $appli_flash_layout
+
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_ENCRYPTION -n "Encryption key" -link GetPublic -t File -c -E -h 1 -d "" $oemurot_data_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg xmlparam --layout  $preprocess_bl2_file -m RE_OVER_WRITE -n "Write Option" -t Data -c --overwrite-only -h 1 -d "" $oemurot_data_xml --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then  error; fi
+
+  $python$applicfg xmlval --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_SIZE -c S $oemurot_data_init_xml --vb >> $current_log_file 2>&1
   ret=$?
   if [ $ret != 0 ]; then error; fi
 fi
 
+# ============================================================ Update appli_flash_layout ============================================================
+if [ "$tfm_enabled" == "0" ]; then
+  $python$applicfg setdefine --layout $preprocess_bl2_file -m RE_OVER_WRITE -n MCUBOOT_OVERWRITE_ONLY -v 1 $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_APP_IMAGE_NUMBER -n MCUBOOT_APP_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_S_DATA_IMAGE_NUMBER -n MCUBOOT_S_DATA_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_NS_DATA_IMAGE_NUMBER -n MCUBOOT_NS_DATA_IMAGE_NUMBER $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_0_OFFSET -n FLASH_AREA_0_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_0_SIZE -n FLASH_AREA_0_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_1_OFFSET -n FLASH_AREA_1_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_1_SIZE -n FLASH_AREA_1_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_2_OFFSET -n FLASH_AREA_2_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_2_SIZE -n FLASH_AREA_2_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_3_OFFSET -n FLASH_AREA_3_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_3_SIZE -n FLASH_AREA_3_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_4_OFFSET -n FLASH_AREA_4_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_4_SIZE -n FLASH_AREA_4_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_5_OFFSET -n FLASH_AREA_5_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_5_SIZE -n FLASH_AREA_5_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_6_OFFSET -n FLASH_AREA_6_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_6_SIZE -n FLASH_AREA_6_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_7_OFFSET -n FLASH_AREA_7_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_AREA_7_SIZE -n FLASH_AREA_7_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_S_NS_PARTITION_SIZE -n FLASH_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_NON_SECURE_IMAGE_SIZE -n FLASH_NS_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_IMAGE_SIZE -n FLASH_S_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_SECURE_DATA_IMAGE_SIZE -n FLASH_S_DATA_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_IMAGE_FLASH_NON_SECURE_DATA_IMAGE_SIZE -n FLASH_NS_DATA_PARTITION_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_FLASH_B_SIZE -n FLASH_B_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_0_OFFSET -n OEMIROT_AREA_0_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_0_SIZE -n OEMIROT_AREA_0_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_2_OFFSET -n OEMIROT_AREA_2_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_2_SIZE -n OEMIROT_AREA_2_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_OFFSET -n OEMIROT_AREA_4_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_4_SIZE -n OEMIROT_AREA_4_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_OFFSET -n OEMIROT_AREA_6_OFFSET $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  $python$applicfg definevalue --layout $preprocess_bl2_file -m RE_OEMIROT_DOWNLOAD_IMAGE_AREA_6_SIZE -n OEMIROT_AREA_6_SIZE $appli_flash_layout --vb >> $current_log_file 2>&1
+  ret=$?
+  if [ $ret != 0 ]; then error; fi
+
+  if [ "$oemurot_enabled" == "1" ]; then
+    $python$applicfg setdefine -a uncomment -n OEMUROT_ENABLE -v 1 $appli_flash_layout --vb >> $current_log_file 2>&1
+    ret=$?
+  else
+    $python$applicfg setdefine -a comment -n OEMUROT_ENABLE -v 1 $appli_flash_layout --vb >> $current_log_file 2>&1
+    ret=$?
+  fi
+  if [ $ret != 0 ]; then error; fi
+
+fi
 # ============================================================ end ============================================================
 exit 0
 

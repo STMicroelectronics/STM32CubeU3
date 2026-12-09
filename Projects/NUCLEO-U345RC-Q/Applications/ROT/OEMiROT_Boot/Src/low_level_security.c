@@ -496,6 +496,9 @@ void LL_SECU_CheckStaticProtections(void)
     {
       BOOT_LOG_INF("BANK 2 secure flash [%d, %d] : OB [%d, %d]", start, end, flash_option_bytes_bank2.WMSecStartPage,
                    flash_option_bytes_bank2.WMSecEndPage);
+
+      BOOT_LOG_ERR("Unexpected value for secure flash protection");
+      Error_Handler();
     }
   }
   /* the bank 2 must be fully unsecure */
@@ -504,6 +507,9 @@ void LL_SECU_CheckStaticProtections(void)
     BOOT_LOG_INF("BANK 2 secure flash [%d, %d] : OB [%d, %d]", PAGE_MAX_NUMBER_IN_BANK, 0,
                  flash_option_bytes_bank2.WMSecStartPage,
                  flash_option_bytes_bank2.WMSecEndPage);
+
+    BOOT_LOG_ERR("Unexpected value for secure flash protection");
+    Error_Handler();
   }
 
 #ifdef  OEMIROT_WRP_PROTECT_ENABLE

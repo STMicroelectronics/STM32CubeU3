@@ -1092,7 +1092,7 @@
                 <name>$PROJ_DIR$\..\..\NonSecure\Src\ns_data.c</name>
             </file>
             <file>
-                <name>$PROJ_DIR$\..\..\NonSecure\Src\startup_stm32u3xx.c</name>
+                <name>$PROJ_DIR$\..\startup_stm32u385xx.s</name>
             </file>
             <file>
                 <name>$PROJ_DIR$\..\..\NonSecure\Src\stm32u3xx_it.c</name>

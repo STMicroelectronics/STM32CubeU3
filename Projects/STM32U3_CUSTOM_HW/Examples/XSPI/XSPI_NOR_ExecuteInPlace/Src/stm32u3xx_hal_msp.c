@@ -95,8 +95,8 @@ void HAL_XSPI_MspInit(XSPI_HandleTypeDef* hxspi)
 
   /** Initializes the peripherals clock
   */
-    PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_OCTOSPI1;
-    PeriphClkInit.Octospi1ClockSelection = RCC_OCTOSPICLKSOURCE_MSIK;
+    PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_OCTOSPI;
+    PeriphClkInit.OctospiClockSelection = RCC_OCTOSPICLKSOURCE_MSIK;
     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
     {
       Error_Handler();

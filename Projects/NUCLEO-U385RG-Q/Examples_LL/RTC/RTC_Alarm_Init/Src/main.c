@@ -110,6 +110,9 @@ int main(void)
   /* SysTick_IRQn interrupt configuration */
   NVIC_SetPriority(SysTick_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),15, 0));
 
+  /* Enable PWR clock interface */
+  LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
+
   /* USER CODE BEGIN Init */
   /* Enables access to the backup domain */
   LL_PWR_EnableBkUpAccess();
@@ -151,6 +154,11 @@ int main(void)
   */
 void SystemClock_Config(void)
 {
+  LL_PWR_SetRegulatorSupply(LL_PWR_SMPS_SUPPLY);
+
+  while(LL_PWR_IsActiveFlag_REGULATOR()!=1)
+  {
+  }
   /** Enable Epod Booster
   */
   LL_AHB1_GRP2_EnableClock(LL_AHB1_GRP2_PERIPH_PWR);
@@ -428,6 +436,7 @@ void Alarm_Callback(void)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

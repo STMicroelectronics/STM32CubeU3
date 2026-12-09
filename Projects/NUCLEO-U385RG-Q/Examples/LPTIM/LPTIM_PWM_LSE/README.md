@@ -53,6 +53,7 @@ If LD2 toggles with 1s delay, an error is occurred.
 
     Board@3.3V
   - Current Consumption during Stop 1 Mode: 96 uA.
+  - Current Consumption during Stop 2 Mode: 5.11 uA.
   - Current Consumption during Run mode: 629 uA.
 
 ### <b>Keywords</b>

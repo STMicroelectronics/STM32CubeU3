@@ -90,6 +90,7 @@ Connectivity, USBX Host, ThreadX, USB, CDC_ACM, UART, USART,
 
 -  NUCLEO-U345RC-Q Set-up
     - Plug the USB CDC_ACM device into the  NUCLEO-U345RC board through 'Type C to A-Female' cable to the connector.
+      - CN3 : to use USB Full Speed DRD IP
     - Connect ST-Link cable to the PC USB port to display data on the HyperTerminal.
 
     A virtual COM port will then appear in the HyperTerminal:
@@ -111,6 +112,12 @@ Connectivity, USBX Host, ThreadX, USB, CDC_ACM, UART, USART,
      - To send data from the USB CDC_ACM Host use the user push-button and data will be received
      and displayed in the hyperterminal connected to the CDC ACM Device.
 
+<b>Note</b>
+
+The USB_TYPE_C CONNECTOR in NUCLEO-U345RC-Q is SINK ONLY (Vbus drive not supported), therefore this example can only be used as a reference to show how to enable CDC Host functionality. User should ensure to inject 5V on USB Vbus pin to get the example working.
+
+It is mandatory to ensure that the JP3 USB USER jumper is fitted in order to provide Vbus 5V.
+
 ### <b>How to use it ?</b>
 
 In order to make the program work, you must do the following :
@@ -118,7 +125,7 @@ In order to make the program work, you must do the following :
  - Open your preferred toolchain
  - Rebuild all files and load your image into target memory
  - Run the application
- - Click the user button to send predefined data from the Host board to the CDC evice.
+ - Click the user button to send predefined data from the Host board to the CDC device.
 
 <b>Note</b>
 

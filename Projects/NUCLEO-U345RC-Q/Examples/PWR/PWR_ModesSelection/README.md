@@ -27,20 +27,20 @@ The SysTick is programmed to generate an interrupt each 1 ms and in the SysTick 
 
 ### <b>Current Consumption</b>
 
-        Power mode : RUN - 96 MHz                                             2085 uA
-        Power mode : RUN - 48 MHz                                             773.8 uA
-        Power mode : SLEEP - 12 MHz                                           105.8 uA
-        Power mode : STOP1 - Full SRAM (SRAM 1 + 2 = 256KB)                   54.3 uA
-        Power mode : STOP1 - 8-KByte SRAM                                     51.46 uA
-        Power mode : STOP2 - Full SRAM (SRAM 1 + 2 = 256KB)                   5.90 uA
-        Power mode : STOP2 - 8-KByte SRAM                                     5.44 uA
-        Power mode : STOP3 - Full SRAM (SRAM 1 + 2 = 256KB)                   2.058 uA
-        Power mode : STOP3 - 8-KByte SRAM                                     1.914 uA
-        Power mode : STANDBY - 8-KByte SRAM retention + RTC + ULPMEN=1        1.041 uA
-        Power mode : STANDBY - No SRAM retention + RTC + ULPMEN=1             0.88 uA
-        Power mode : STANDBY - No SRAM retention + No RTC + ULPMEN=1          0.446 uA
-        Power mode : SHUTDOWN - w/ RTC                                        0.823 uA
-        Power mode : SHUTDOWN - wo/ RTC                                       0.38 uA    
+        Power mode : RUN - 96 MHz                                             1504  uA
+        Power mode : RUN - 48 MHz                                             535.4 uA
+        Power mode : SLEEP - 12 MHz                                           98.94 uA
+        Power mode : STOP1 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1        46.70 uA
+        Power mode : STOP1 - 8-KByte SRAM + ULPMEN=1                          43.75 uA
+        Power mode : STOP2 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1        2.993 uA
+        Power mode : STOP2 - 8-KByte SRAM + ULPMEN=1                          2.777 uA
+        Power mode : STOP3 - Full SRAM (SRAM 1 + 2 = 256KB) + ULPMEN=1        0.886 uA
+        Power mode : STOP3 - 8-KByte SRAM + ULPMEN=1                          0.763 uA
+        Power mode : STANDBY - 8-KByte SRAM retention + RTC + ULPMEN=1        0.876 uA
+        Power mode : STANDBY - No SRAM retention + RTC + ULPMEN=1             0.734 uA
+        Power mode : STANDBY - No SRAM retention + No RTC + ULPMEN=1          0.426 uA
+        Power mode : SHUTDOWN - w/ RTC                                        0.696 uA
+        Power mode : SHUTDOWN - wo/ RTC                                       0.387 uA
 
 ### <b>Keywords</b>
 

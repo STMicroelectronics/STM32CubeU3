@@ -57,3 +57,7 @@ The provisioning script is relying on ob_flash_programming and img_config script
 **AppliCfg.py** (located in Utilities/PC_Software/ROT_AppliConfig) is used during provisioning
 process. It is needed to have python and some python packages installed in your
 environment. Refer to Utilities/PC_Software/ROT_AppliConfig/README.md for more details.
+
+**TrustZone deactivation** After having executed this application, the TZEN option bit is set. 
+TZEN option bit must be reset to allow execution of any other non TrustZone application. 
+To perform that, refer to AN5347.

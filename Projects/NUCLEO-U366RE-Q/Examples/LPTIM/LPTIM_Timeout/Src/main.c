@@ -262,7 +262,6 @@ static void MX_LPTIM2_Init(void)
   hlptim2.Init.Period = 65535;
   hlptim2.Init.UpdateMode = LPTIM_UPDATE_IMMEDIATE;
   hlptim2.Init.CounterSource = LPTIM_COUNTERSOURCE_INTERNAL;
-  hlptim2.Init.Input1Source = LPTIM_INPUT1SOURCE_GPIO;
   hlptim2.Init.RepetitionCounter = 0;
   if (HAL_LPTIM_Init(&hlptim2) != HAL_OK)
   {
@@ -306,6 +305,7 @@ void HAL_LPTIM_CompareMatchCallback(LPTIM_HandleTypeDef *hlptim)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

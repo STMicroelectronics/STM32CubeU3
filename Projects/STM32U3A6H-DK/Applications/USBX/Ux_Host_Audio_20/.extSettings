@@ -1,0 +1,9 @@
+[ProjectFiles]
+HeaderPath=../../../../../../Drivers/BSP/STM32U3A6H-DK;../../../../../../Drivers/BSP/Components/Common;../../../../../../Drivers/BSP/Components/cmm4030dt;../../../../../../Drivers/BSP/Components/lsm6dsv16x;
+[Others]
+HALModule=ADC;I2C;I3C;SPI
+Define=TX_EXECUTION_PROFILE_ENABLE;
+[Groups]
+Doc=../README.md;
+Drivers/BSP/Components=../../../../../../Drivers/BSP/Components/cmm4030dt/cmm4030_mic.c;
+Drivers/BSP/STM32U3A6H-DK=../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery.c;../../../../../../Drivers/BSP/STM32U3A6H-DK/stm32u3a6h_discovery_bus.c;

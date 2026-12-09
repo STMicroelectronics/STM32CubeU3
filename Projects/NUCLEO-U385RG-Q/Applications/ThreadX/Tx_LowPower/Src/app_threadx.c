@@ -45,6 +45,7 @@
 TX_THREAD tx_app_thread;
 TX_SEMAPHORE tx_app_semaphore;
 /* USER CODE BEGIN PV */
+static volatile uint8_t app_blink_in_progress = 0U;
 
 /* USER CODE END PV */
 
@@ -110,12 +111,21 @@ void MainThread_Entry(ULONG thread_input)
   {
     if (tx_semaphore_get(&tx_app_semaphore, TX_WAIT_FOREVER) == TX_SUCCESS)
     {
+      app_blink_in_progress = 1U;
+
+      /* Drop any pending token generated before gating was active. */
+      while (tx_semaphore_get(&tx_app_semaphore, TX_NO_WAIT) == TX_SUCCESS)
+      {
+      }
+
       for (i=0; i<10; i++)
       {
       /* Toggle LED to indicate status*/
       HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
       App_Delay(50);
       }
+
+      app_blink_in_progress = 0U;
     }
   }
   /* USER CODE END MainThread_Entry */
@@ -128,15 +138,15 @@ void MainThread_Entry(ULONG thread_input)
   */
 void MX_ThreadX_Init(void)
 {
-  /* USER CODE BEGIN  Before_Kernel_Start */
+  /* USER CODE BEGIN Before_Kernel_Start */
 
-  /* USER CODE END  Before_Kernel_Start */
+  /* USER CODE END Before_Kernel_Start */
 
   tx_kernel_enter();
 
-  /* USER CODE BEGIN  Kernel_Start_Error */
+  /* USER CODE BEGIN Kernel_Start_Error */
 
-  /* USER CODE END  Kernel_Start_Error */
+  /* USER CODE END Kernel_Start_Error */
 }
 
 /**
@@ -177,11 +187,11 @@ void App_ThreadX_LowPower_Exit(void)
   */
 void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
 {
-  if (GPIO_Pin == BUTTON_USER_Pin)
+  if ((GPIO_Pin == BUTTON_USER_Pin) && (app_blink_in_progress == 0U))
   {
-    /* Put the semaphore to release the MainThread and specify ceiling to 1 to avoid 
+    /* Put the semaphore to release the MainThread and specify ceiling to 1 to avoid
     multiple semaphore puts by successively clicking on the user button */
-    tx_semaphore_ceiling_put(&tx_app_semaphore,1); 
+    tx_semaphore_ceiling_put(&tx_app_semaphore,1);
   }
 }
 /**

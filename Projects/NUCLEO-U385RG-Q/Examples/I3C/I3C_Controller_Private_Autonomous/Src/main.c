@@ -217,7 +217,7 @@ int main(void)
   HAL_DBGMCU_DisableDBGStopMode();
 
   /* Enter the system in STOP 0 mode */
-  HAL_PWR_EnterSTOPMode(PWR_LOWPOWERMODE_STOP0, PWR_STOPENTRY_WFI);
+  HAL_PWR_EnterSTOPMode(PWR_LOWPOWERMODE_STOP1, PWR_STOPENTRY_WFI);
 
   /* Resume Tick increment */
   HAL_ResumeTick();
@@ -589,6 +589,7 @@ void HAL_I3C_CtrlDAACpltCallback(I3C_HandleTypeDef *hi3c)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

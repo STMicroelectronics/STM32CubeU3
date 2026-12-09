@@ -61,7 +61,7 @@ extern UART_HandleTypeDef huart1;
 
 /* USER CODE END PFP */
 /**
-  * @brief Application FileX Initialization.
+  * @brief  Application FileX Initialization.
   * @param  None
   * @retval int
   */

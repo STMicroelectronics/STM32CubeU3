@@ -320,6 +320,7 @@ void Process_Sensors(tsl_user_status_t status)
 
 /**
   * @brief  This function is executed in case of error occurrence.
+  * @param None
   * @retval None
   */
 void Error_Handler(void)

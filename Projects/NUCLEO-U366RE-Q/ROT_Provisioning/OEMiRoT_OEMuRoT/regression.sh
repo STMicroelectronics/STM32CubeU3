@@ -3,7 +3,7 @@ echo "regression script started"
 source ../env.sh
 
 secbootadd0=0x1800C0
-flashsectnbr=0x7F
+flashsectnbr=0x3F
 
 connect="-c port=SWD mode=UR"
 connect_no_reset="-c port=SWD mode=HotPlug"
